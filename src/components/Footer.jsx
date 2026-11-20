@@ -43,20 +43,32 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <div>
-            <p>© Dream Service Software</p>
-            <p>11802 Warfield St. #200, San Antonio, TX 78216</p>
-            <p>
-              <a href="mailto:team@dreamservicesoftware.com">team@dreamservicesoftware.com</a>{" "}
-              <a href="tel:2106950795">210-695-0795</a>
-            </p>
-          </div>
+          <p className="footer-copyright">© Dream Service Software</p>
+          <p className="footer-address">11802 Warfield St. #200, San Antonio, TX 78216</p>
+          <p className="footer-contact">
+            <a href="mailto:team@dreamservicesoftware.com">team@dreamservicesoftware.com</a>
+            <a href="tel:2106950795">210-695-0795</a>
+          </p>
           <p className="powered">
             Proudly powered by{" "}
             <a href="https://quacito.com/" target="_blank" rel="noreferrer">
               <ImageSlot name="logo-quacito" label="Quacito" alt="Quacito" />
             </a>
           </p>
+          <a
+            className="ssl-seal"
+            href="https://www.positivessl.com/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Secured by PositiveSSL"
+          >
+            <img
+              src="https://www.positivessl.com/images/seals/positivessl_trust_seal_md_167x42.png"
+              alt="Secured by PositiveSSL"
+              width="167"
+              height="42"
+            />
+          </a>
         </div>
       </div>
     </footer>

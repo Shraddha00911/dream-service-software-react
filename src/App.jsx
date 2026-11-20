@@ -3,8 +3,27 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Home from "./pages/Home.jsx";
+import SalesCrm from "./pages/SalesCrm.jsx";
+import Erp from "./pages/Erp.jsx";
+import Pulse from "./pages/Pulse.jsx";
+import SoftwareFeatures from "./pages/SoftwareFeatures.jsx";
+import CustomerPortal from "./pages/CustomerPortal.jsx";
+import DreamLeads from "./pages/DreamLeads.jsx";
+import LeadNow from "./pages/LeadNow.jsx";
+import CommercialSales from "./pages/CommercialSales.jsx";
+import DoorToDoor from "./pages/DoorToDoor.jsx";
+import TermiteInspection from "./pages/TermiteInspection.jsx";
+import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
+import RoutePlanning from "./pages/RoutePlanning.jsx";
+import Dispatching from "./pages/Dispatching.jsx";
+import Blogs from "./pages/Blogs.jsx";
+import BlogPost from "./pages/BlogPost.jsx";
+import { blogPosts } from "./data/blogPosts.js";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
+import Testimonials from "./pages/Testimonials.jsx";
+import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
+import TermsOfService from "./pages/TermsOfService.jsx";
 
 export default function App() {
   return (
@@ -14,7 +33,32 @@ export default function App() {
       <main id="content">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/sales-crm" element={<SalesCrm />} />
+          <Route path="/erp" element={<Erp />} />
+          <Route path="/pulse" element={<Pulse />} />
+          <Route path="/software-features" element={<SoftwareFeatures />} />
+          <Route path="/customer-portal" element={<CustomerPortal />} />
+          <Route path="/dream-leads" element={<DreamLeads />} />
+          <Route path="/leadnow" element={<LeadNow />} />
+          <Route path="/commercial-sales" element={<CommercialSales />} />
+          <Route path="/door-to-door" element={<DoorToDoor />} />
+          <Route path="/termite-inspection-report-software" element={<TermiteInspection />} />
+          <Route path="/route-planning-and-optimization-software" element={<RoutePlanning />} />
+          <Route path="/dispatching-and-scheduling-software" element={<Dispatching />} />
+          <Route path="/about-us" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/testimonial" element={<Testimonials />} />
+          <Route path="/privacy-policy-dream-service-software" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blogs/page/:page" element={<Blogs />} />
+          {blogPosts.map((post) => (
+            <Route
+              key={post.slug}
+              path={`/${post.slug}`}
+              element={<BlogPost slug={post.slug} />}
+            />
+          ))}
           {/* All other pages: replace PlaceholderPage with real page components as you build them */}
           <Route path="*" element={<PlaceholderPage />} />
         </Routes>

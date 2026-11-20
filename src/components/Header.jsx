@@ -6,7 +6,6 @@ import ImageSlot from "./ImageSlot.jsx";
 export default function Header() {
   const [open, setOpen] = useState(false); // mobile menu
   const [openItem, setOpenItem] = useState(null); // mobile submenu
-
   const close = () => {
     setOpen(false);
     setOpenItem(null);
@@ -46,7 +45,9 @@ export default function Header() {
                   <div className="mega">
                     {item.columns.map((col) => (
                       <div className="mega-col" key={col.title}>
-                        <h4>{col.titleLink ? <Link to={col.titleLink} onClick={close}>{col.title}</Link> : col.title}</h4>
+                        <h4 className={col.titleLink ? "mega-col-title-link" : undefined}>
+                          {col.titleLink ? <Link to={col.titleLink} onClick={close}>{col.title}</Link> : col.title}
+                        </h4>
                         <ul>
                           {col.links.map(([t, to]) => (
                             <li key={t}>

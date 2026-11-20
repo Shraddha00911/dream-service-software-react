@@ -4,18 +4,24 @@ import {
   storyStats, arcFeatures, products, testimonials,
 } from "../data/siteData.js";
 import ImageSlot from "../components/ImageSlot.jsx";
+import PageMetadata from "../components/PageMetadata.jsx";
 
 function TrustedRow({ title }) {
+  const logos = trusted.map(([name, label]) => (
+    <li key={name}>
+      <ImageSlot name={name} label={label} alt={label} />
+    </li>
+  ));
+
   return (
     <div className="trusted">
       <h6>{title}</h6>
-      <ul>
-        {trusted.map(([name, label]) => (
-          <li key={name}>
-            <ImageSlot name={name} label={label} alt={label} />
-          </li>
-        ))}
-      </ul>
+      <div className="trusted-marquee">
+        <div className="trusted-track">
+          <ul aria-label={title}>{logos}</ul>
+          <ul aria-hidden="true">{logos}</ul>
+        </div>
+      </div>
     </div>
   );
 }
@@ -23,50 +29,67 @@ function TrustedRow({ title }) {
 export default function Home() {
   return (
     <>
+      <PageMetadata
+        title="Home - Pest Control CRM Software | Pest Management Software - Dream Service Software"
+        openGraphDescription="The AI-based CRM and ERP for pest control. Run the whole customer arc from handraiser to advocacy on one platform. AI handles the handoffs. Pest-native modules handle the work.  Show me how Dream helps my operation Trusted by leaders in pest control Most pest control softwares are patched together with duct tape. At every… Continue reading Home"
+        canonical="https://dreamservicesoftware.com/"
+        openGraphType="website"
+        modifiedTime="2026-10-27T15:16:10+00:00"
+        openGraphImage="https://dreamservicesoftware.com/wp-content/uploads/2026/06/ABC_logo-300x139.png"
+        siteVerification="Ta9fZeMt2vMblz0CtqZYRkUg8tNBKtmFi98vNNyN2f0"
+      />
       {/* HERO */}
       <section className="hero">
-        <div className="container center">
-          <h1>The AI-based CRM and ERP for pest control.</h1>
+        <div className="container center hero-content">
+          <h1>The AI-based CRM and<br/> ERP for pest control.</h1>
           <p className="lead">
             Run the whole customer arc from handraiser to advocacy on one platform.
             <br />
             AI handles the handoffs. Pest-native modules handle the work.
           </p>
           <Link className="btn btn-primary btn-lg btn-arrow" to="/contact">Show me how Dream helps my operation</Link>
+        </div>
+      </section>
+      <section className="trusted-band" aria-label="Client logos">
+        <div className="container">
           <TrustedRow title="Trusted by leaders in pest control" />
         </div>
       </section>
 
       {/* PROBLEM */}
-      <section className="section">
-        <div className="container center">
-          <h2 className="h2">Most pest control softwares are patched together with duct tape.</h2>
-          <p className="lead">At every handoff customers are lost and revenue suffers.</p>
-
-          <div className="old-way">
-            <span className="badge badge-red">✕ THE OLD WAY</span>
-            <h3>Seven tools. Zero visibility.</h3>
-            <p>
-              CRM in one tool, ERP in another, scheduling in a third, dispatch in a fourth. QuickBooks for the books.
-              A spreadsheet your office manager wrote in 2019. A paper compliance binder on the back-office floor.
-            </p>
-            <div className="chips">
-              {oldTools.map((t) => (
-                <span className="chip chip-red" key={t}>✕ {t}</span>
-              ))}
-            </div>
+      <section className="section problem">
+        <div className="container">
+          <div className="problem-intro center">
+            <h2 className="h2">Most pest control softwares are patched together with duct tape.</h2>
+            <p className="lead">At every handoff customers are lost and revenue suffers.</p>
           </div>
 
-          <div className="grid-3">
-            {painStats.map((s) => (
-              <div className="stat-card" key={s.label}>
-                <ImageSlot name={s.img} alt={s.label} />
-                <span className="badge">{s.label}</span>
-                <h2>{s.value}</h2>
-                <p>{s.text}</p>
-                <small>{s.foot}</small>
+          <div className="problem-layout">
+            <div className="old-way">
+              <span className="badge badge-red">✕ THE OLD WAY</span>
+              <h3>Seven tools.<br />Zero visibility.</h3>
+              <p>
+                CRM in one tool, ERP in another, scheduling in a third, dispatch in a fourth. QuickBooks for the books.
+                A spreadsheet your office manager wrote in 2019. A paper compliance binder on the back-office floor.
+              </p>
+              <div className="chips">
+                {oldTools.map((t) => (
+                  <span className="chip chip-red" key={t}>✕ <span>{t}</span></span>
+                ))}
               </div>
-            ))}
+            </div>
+
+            <div className="problem-stats">
+              {painStats.map((s) => (
+                <div className="stat-card" key={s.label}>
+                  <ImageSlot name={s.img} alt={s.label} />
+                  <span className="badge">{s.label}</span>
+                  <h2>{s.value}</h2>
+                  <p>{s.text}</p>
+                  <small>{s.foot}</small>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -74,6 +97,9 @@ export default function Home() {
       {/* DREAM WAY */}
       <section className="section bg-soft">
         <div className="container two-col">
+           <div>
+            <ImageSlot name="platform-chart" alt="Dream platform overview" />
+          </div>
           <div>
             <span className="eyebrow">The Dream Way</span>
             <h2 className="h2">One platform. Every handoff, handled.</h2>
@@ -87,17 +113,15 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div>
-            <ImageSlot name="platform-chart" alt="Dream platform overview" />
-          </div>
+         
         </div>
       </section>
 
       {/* THREE LAYERS */}
-      <section className="section">
-        <div className="container center">
+      <section className="section solution">
+        <div className="container solution-content">
           <span className="eyebrow">The Solution</span>
-          <h2 className="h2">Record. Intelligence. Action. All in one platform.</h2>
+          <h2 className="h2">Record. Intelligence.<br />Action. All in one platform.</h2>
           <p className="lead">
             Dream is the only platform built to run all three inside the same system, so the automation and the data live
             together.
@@ -115,37 +139,41 @@ export default function Home() {
       </section>
 
       {/* PERSONAS */}
-      <section className="section bg-soft">
-        <div className="container">
-          <div className="center">
+      <section className="section personas">
+        <div className="container personas-content">
+          <div className="personas-intro">
             <h2 className="h2">Purpose built for scaling pest control companies.</h2>
             <p className="lead">
               Dream is for the CEO who's watched revenue leak across the customer arc for too long. For the VP of Sales who
               knows the first call is the close. For the Office Manager whose CSRs are tab-switching between four systems
               by 9 AM.
             </p>
-            <p><strong>Growth leaders who care about the trade and their customers.</strong></p>
+            <p className="personas-promise">Growth leaders who care about the trade and their customers.</p>
           </div>
-          <div className="grid-4">
+          <div className="personas-grid">
             {personas.map(([role, kpi, text]) => (
-              <div className="card" key={role}>
+              <div className="persona-card" key={role}>
                 <h3>{role}</h3>
-                <span className="badge">KPIS</span>
-                <p className="kpi">{kpi}</p>
-                <p>{text}</p>
+                <div className="persona-detail">
+                  <div className="persona-kpi">
+                    <span className="badge">KPIS</span>
+                    <p className="kpi">{kpi}</p>
+                  </div>
+                  <p className="persona-description">{text}</p>
+                </div>
               </div>
             ))}
           </div>
-          <div className="center mt">
-            <Link className="btn btn-primary" to="/contact">Book a Demo</Link>
+          <div className="personas-action">
+            <Link className="btn btn-primary btn-arrow" to="/contact">Book a Demo</Link>
           </div>
         </div>
       </section>
 
       {/* STORY */}
-      <section className="section">
-        <div className="container two-col">
-          <div>
+      <section className="section story">
+        <div className="container two-col story-content">
+          <div className="story-copy">
             <h2 className="h2">Built inside a real pest control operation.</h2>
             <p>
               Dream was built in deep collaboration with pest control operators like ABC Home and Commercial by truly
@@ -156,7 +184,7 @@ export default function Home() {
             <p>
               Fourteen years later we're trusted by over 1,500 other operators. Same founder, still privately owned.
             </p>
-            <p>
+            <p className="story-callout">
               If you're closing WDO inspections on paper and your compliance binder lives on some desk, yeah, we know that
               operation. We built the thing that fixes it.
             </p>
@@ -173,16 +201,19 @@ export default function Home() {
       </section>
 
       {/* ARC FEATURES */}
-      <section className="section bg-soft">
-        <div className="container center">
+      <section className="section customer-arc">
+        <div className="container center customer-arc-content">
           <h2 className="h2">The whole customer arc on one platform.</h2>
-          <p className="lead">handraiser → close → schedule → service → advocacy</p>
-          <p>CRM and ERP together with AI handling the manual workflows at every handoff:</p>
-          <div className="grid-3 text-left">
+          <p className="customer-arc-path">handraiser → close → schedule → service → advocacy</p>
+          <p className="customer-arc-intro">CRM and ERP together with AI handling the manual workflows at every handoff:</p>
+          <div className="customer-arc-list">
             {arcFeatures.map(([t, s]) => (
-              <div className="card" key={t}>
-                <h3>{t}</h3>
-                <p className="muted">{s}</p>
+              <div className="customer-arc-item" key={t}>
+                <span className="customer-arc-check" aria-hidden="true">✓</span>
+                <div>
+                  <h3>{t}</h3>
+                  <p>{s}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -190,33 +221,36 @@ export default function Home() {
       </section>
 
       {/* PRODUCTS */}
-      <section className="section">
-        <div className="container center">
+      <section className="section products-section">
+        <div className="container products-content">
           <span className="eyebrow">The Products</span>
-          <h2 className="h2">Three products. One platform.</h2>
+          <h2 className="h2">Three products. <span>One platform.</span></h2>
           <p className="lead">
             Start with CRM, ERP, or the full stack. Add Dream Pulse to close the loop from sale to advocacy — all in one
             platform.
           </p>
-          <div className="grid-3 text-left">
+          <div className="products-grid">
             {products.map((p) => (
               <div className="card product" key={p.name}>
-                <span className="badge">{p.tag}</span>
-                <h4>{p.name}</h4>
-                <h3>{p.headline}</h3>
-                <p>{p.desc}</p>
+                <div className="product-tag">
+                  <span className="product-tag-icon" aria-hidden="true">➜</span>
+                  <span className="badge">{p.tag}</span>
+                </div>
+                <h3 className="product-name">{p.name}</h3>
+                <p className="product-headline">{p.headline}</p>
+                <p className="product-description">{p.desc}</p>
                 <ul className="check">
                   {p.items.map((i) => (
                     <li key={i}>{i}</li>
                   ))}
                 </ul>
-                <Link className="link-arrow" to={p.to}>{p.cta}</Link>
+                <Link className="product-link" to={p.to}>{p.cta}</Link>
               </div>
             ))}
           </div>
 
-          <div className="callouts text-left">
-            <div>
+          <div className="callouts products-callouts text-left">
+            <div className="trade-modules">
               <h4>Pest-native modules built for the trade.</h4>
               <p>
                 WDO inspections that file in state-ready format, especially efficient in complex compliance states like
@@ -227,29 +261,29 @@ export default function Home() {
               </p>
               <p>We built these modules to run a real pest control operation.</p>
             </div>
-            <div>
+            <div className="proposal-callout">
               <h4>10% more closes from the proposals you're already sending.</h4>
               <p>
                 Most pest control teams send a proposal and wait for the lead to call back. Dream runs an automated 7-15
                 touch sequence after every proposal: emails, SMS, follow-ups, scheduled drop-offs that lifts close rate by
                 8-10%.
               </p>
-              <h4>
+              <p className="proposal-revenue">
                 For a $10M operator with $3M of annual pipeline, that's roughly $250K to $300K in recovered revenue every
                 year.
-              </h4>
-              <Link className="link-arrow" to="/contact">See how it works →</Link>
+              </p>
+              <Link className="proposal-link" to="/contact">See how it works <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="section bg-soft">
-        <div className="container center">
-          <span className="eyebrow">What operators say</span>
+      <section className="section testimonials-section">
+        <div className="container">
+          <div className="eyebrow">What operators say</div>
           <h2 className="h2">Trusted by industry leaders.</h2>
-          <div className="grid-3 text-left">
+          <div className="testimonials-grid">
             {testimonials.map((t) => (
               <div className="card testimonial" key={t.name + t.initial}>
                 <span className="quote-mark">“</span>
@@ -264,7 +298,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <TrustedRow title="TRUSTED BY LEADERS ACROSS THE INDUSTRY" />
         </div>
       </section>
 
@@ -277,8 +310,10 @@ export default function Home() {
             Operators who switch to Dream stop losing leads at handoffs, cut seven tools down to one, and see the
             difference inside 90 days. Your demo takes 30 minutes.
           </p>
-          <Link className="btn btn-light btn-lg" to="/contact">Book a Demo</Link>
+          <div className="buttons-div">
+          <Link className="btn btn-primary btn-arrow" to="/contact">Book a Demo</Link>
           <small>No commitment. No sales pressure.</small>
+          </div>
         </div>
       </section>
     </>

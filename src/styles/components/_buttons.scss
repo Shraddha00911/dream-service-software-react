@@ -39,8 +39,8 @@
   }
 
   &-sm {
-    padding: 0.4rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.9rem;font-weight: 400;
   }
 
   &-lg {
@@ -62,7 +62,7 @@
       height: 26px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.3);
-      font-size: 0.95rem;
+      font-size: 1.1rem;
       line-height: 1;
     }
   }

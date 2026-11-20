@@ -1,0 +1,353 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.route-planning-page {
+  color: v.$color-body;
+}
+
+.route-hero {
+  padding: 58px 0 62px;
+  background: v.$color-dark-gray;
+  color: v.$white;
+  text-align: center;
+
+  .container {
+    max-width: 1000px;
+  }
+
+  h1 {
+    max-width: 850px;
+    margin: 0 auto 18px;
+    color: v.$white;
+    font-size: clamp(2.1rem, 3.2vw, 2.8rem);
+    line-height: 1.1;
+  }
+
+  p {
+    max-width: 820px;
+    margin: 0 auto 24px;
+    color: v.$color-subheading-dark;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+}
+
+.route-eyebrow {
+  margin: 0 0 12px;
+  color: v.$color-green-dark;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.route-shot {
+  padding: 42px 0 38px;
+  background: v.$white;
+
+  figure {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .img-slot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 12px 30px rgba(37, 49, 68, 0.13);
+  }
+
+  figcaption {
+    margin-top: 12px;
+    color: v.$color-muted;
+    font-size: 0.68rem;
+    line-height: 1.5;
+  }
+
+  &--soft {
+    background: #f6f8fb;
+  }
+}
+
+.route-story {
+  padding: 48px 0 52px;
+
+  .container {
+    max-width: 1100px;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 52px);
+  }
+
+  &--soft {
+    background: #f6f8fb;
+  }
+
+  &--white {
+    background: v.$white;
+  }
+
+  &__copy {
+    max-width: 900px;
+    margin: 0 auto;
+
+    &--narrow {
+      width: 50%;
+      max-width: 500px;
+      margin-left: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: #28303d;
+      font-size: clamp(1.55rem, 2.45vw, 2.15rem);
+      line-height: 1.16;
+    }
+
+    > p:not(.route-eyebrow) {
+      margin: 0 0 12px;
+      color: #748093;
+      font-size: 1rem;
+      line-height: 1.62;
+    }
+
+    > .route-story__emphasis {
+      margin-top: 18px;
+      color: #39414d;
+      font-weight: 600;
+    }
+  }
+
+  &__media {
+    display: flex;
+    width: 100%;
+    max-width: 530px;
+    aspect-ratio: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 12px;
+    background: v.$color-dark-gray;
+    box-shadow: 0 12px 30px rgba(37, 49, 68, 0.13);
+
+    .img-slot {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+}
+
+.route-proof {
+  padding: 44px 0 48px;
+  background: v.$white;
+
+  blockquote {
+    max-width: 700px;
+    margin: 0 auto 36px;
+    padding: 20px 24px;
+    border-left: 3px solid #42b889;
+    border-radius: 0 8px 8px 0;
+    background: #eaf6f1;
+
+    p {
+      margin: 0 0 10px;
+      color: #28303d;
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    cite {
+      color: v.$color-green-dark;
+      font-size: 0.66rem;
+      font-style: normal;
+      font-weight: 600;
+    }
+  }
+}
+
+.route-trust {
+  .route-eyebrow {
+    margin-bottom: 20px;
+    color: #8793a3;
+    font-size: 0.58rem;
+    text-align: center;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px clamp(32px, 5vw, 70px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex: 0 1 112px;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+  }
+
+  .img-slot {
+    display: block;
+    width: 100%;
+    max-height: 40px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.72;
+  }
+}
+
+.route-faq {
+  padding: 52px 0 58px;
+  background: #f6f8fb;
+
+  .container {
+    max-width: 1100px;
+  }
+
+  h2 {
+    max-width: 800px;
+    margin: 0 0 22px;
+    color: #28303d;
+    font-size: clamp(1.55rem, 2.45vw, 2.1rem);
+    line-height: 1.18;
+  }
+
+  &__list {
+    border-top: 1px solid #e4e9ef;
+
+    details {
+      border-bottom: 1px solid #e4e9ef;
+    }
+
+    summary {
+      position: relative;
+      padding: 15px 34px 15px 0;
+      color: #303b4b;
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        position: absolute;
+        top: 50%;
+        right: 3px;
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #eaf6f1;
+        color: #42b889;
+        content: "+";
+        font-size: 0.85rem;
+        line-height: 1;
+        transform: translateY(-50%);
+      }
+    }
+
+    details[open] summary {
+      color: v.$color-green-dark;
+
+      &::after {
+        content: "−";
+      }
+    }
+
+    details p {
+      margin: 0;
+      padding: 0 34px 16px 0;
+      color: v.$color-muted;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    details a {
+      color: v.$color-green-dark;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+  }
+}
+
+.route-cta {
+  padding: 60px 0 66px;
+  background: v.$color-dark-gray;
+  color: v.$white;
+  text-align: center;
+
+  .container {
+    max-width: 780px;
+  }
+
+  .route-eyebrow {
+    color: #71d3a6;
+  }
+
+  h2 {
+    margin: 0 auto 14px;
+    color: v.$white;
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    line-height: 1.18;
+  }
+
+  > .container > p:not(.route-eyebrow) {
+    max-width: 640px;
+    margin: 0 auto 24px;
+    color: v.$color-subheading-dark;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+@include m.down(v.$breakpoint-mobile) {
+  .route-story__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .route-story__copy--narrow {
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .route-hero {
+    padding: 46px 0 50px;
+
+    h1 {
+      font-size: clamp(1.95rem, 8vw, 2.3rem);
+    }
+  }
+
+  .route-shot,
+  .route-story,
+  .route-proof,
+  .route-faq,
+  .route-cta {
+    padding: 40px 0 44px;
+  }
+
+  .route-proof blockquote {
+    padding: 17px 18px;
+  }
+}

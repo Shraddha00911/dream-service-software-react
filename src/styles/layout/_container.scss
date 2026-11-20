@@ -52,7 +52,7 @@
     margin-left: 0;
   }
 
-  @include m.down(v.$breakpoint-desktop) {
+  @include m.down(v.$breakpoint-tablet) {
     grid-template-columns: 1fr;
     gap: v.$spacing-lg;
   }
@@ -64,7 +64,7 @@
   gap: v.$spacing-md;
   margin-top: v.$spacing-lg;
 
-  @include m.down(v.$breakpoint-desktop) {
+  @include m.down(v.$breakpoint-tablet) {
     grid-template-columns: 1fr;
   }
 }

@@ -15,7 +15,10 @@
   display: flex;
   align-items: center;
   gap: v.$spacing-md;
-  min-height: 80px;
+  width: 100%;
+  max-width: none;
+  min-height: 60px;
+  padding-inline: clamp(20px, 2.2vw, 32px);
 }
 
 .logo {
@@ -25,14 +28,14 @@
   img,
   .img-slot {
     width: auto;
-    height: 52px;
-    min-width: 150px;
+    height: 40px;
+    min-width: 124px;
   }
 }
 
 // ---------- Desktop nav ----------
 .main-nav {
-  margin-left: auto;
+  margin-right: auto;
 
   > ul {
     display: flex;
@@ -94,7 +97,7 @@
 
   a {
     display: block;
-    padding: 0.45rem 0.7rem;
+    padding: 0.45rem 1rem;
     color: v.$color-gray-mid;
     border-radius: v.$radius-sm;
     font-size: 0.92rem;
@@ -136,7 +139,7 @@
 
   h4 {
     margin-bottom: 0.4rem;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: v.$color-label;
@@ -145,6 +148,24 @@
       display: inline;
       padding: 0;
       color: inherit;
+    }
+  }
+
+  h4.mega-col-title-link {
+    text-transform: none;
+
+    a {
+      color: v.$color-dark;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        background: none;
+        color: v.$color-green-dark;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
     }
   }
 }
@@ -187,8 +208,47 @@
   display: none;
 }
 
+@include m.up(v.$breakpoint-tablet) {
+  @include m.down(v.$breakpoint-desktop) {
+    .header-inner {
+      gap: 12px;
+      padding-inline: 20px;
+    }
+
+    .logo {
+      img,
+      .img-slot {
+        height: 32px;
+        min-width: 100px;
+      }
+    }
+
+    .main-nav .nav-item > a,
+    .main-nav .nav-item .nav-btn {
+      padding: 0.45rem 0.45rem;
+      font-size: 1rem;
+    }
+
+    .caret {
+      width: 5px;
+      height: 5px;
+      margin-left: 5px;
+      border-width: 1px;
+    }
+
+    .header-cta {
+      gap: 0.35rem;
+
+      .btn-sm {
+        padding: 0.25rem 0.55rem;
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
 // ---------- Mobile / tablet (below 1024px) ----------
-@include m.down(v.$breakpoint-desktop) {
+@include m.down(v.$breakpoint-tablet) {
   .header-inner {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -267,7 +327,7 @@
       display: flex;
       justify-content: space-between;
       width: 100%;
-      padding: 0.7rem 0;
+      padding: 1rem 0;
       color: v.$white;
       font-size: 1.1rem;
       text-align: left;
@@ -289,7 +349,7 @@
   .mega {
     position: static;
     width: auto;
-    margin: 0.3rem 0 0.7rem;
+    margin: 0.3rem 0 1rem;
     padding: 0.9rem 1.6rem;
     border: 0;
     border-radius: v.$radius-md;
@@ -355,7 +415,7 @@
     gap: 0.35rem;
 
     .btn-sm {
-      padding: 0.3rem 0.65rem;
+      padding: 0.1rem 0.35rem;
       font-size: 0.75rem;
     }
   }

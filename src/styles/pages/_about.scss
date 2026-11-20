@@ -1,0 +1,294 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.about-page {
+  color: #536174;
+
+  h2 {
+    margin-bottom: 12px;
+    color: #27303d;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+}
+
+.about-hero {
+  padding: 54px 0 62px;
+  background: v.$color-dark-gray;
+  color: #d3dae4;
+  text-align: center;
+
+  .container {
+    max-width: 905px;
+  }
+
+  h1 {
+    max-width:100%;
+    margin: 0 auto 18px;
+    color: v.$white;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    max-width: 600px;
+    margin: 0 auto 22px;
+    color: #d2d9e3;
+  }
+
+  .btn {
+    min-width: 180px;
+    border-radius: 4px;
+  }
+}
+
+.about-why {
+  background: v.$white;
+
+  .container {
+    max-width: 1080px;
+  }
+}
+
+.about-origin,
+.about-operate {
+  background: v.$color-light-gray;
+
+  .container {
+    max-width: 1080px;
+  }
+}
+
+.about-team {
+  background: v.$white;
+
+  .container {
+    max-width: 1080px;
+  }
+}
+
+.about-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-person {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e7eaf0;
+  border-radius: 10px;
+  background: v.$white;
+
+  .img-slot {
+    width: 62px;
+    height: 62px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+  }
+
+  h3 {
+    margin: 0 0 2px;
+    color: #253044;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    color: #788496;
+  }
+}
+
+.about-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 30px;
+
+  article {
+    min-height: 105px;
+    padding: 14px;
+    border-radius: 9px;
+    background: v.$color-dark-gray;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    color: v.$white;
+    font-size: 2.6rem;
+    line-height: 1.05;
+  }
+
+  p {
+    margin: 0;
+    color: #c4ccd7;
+  }
+}
+
+.about-team .about-advisory-title {
+  margin-bottom: 14px;
+}
+
+.about-advisors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-advisor {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e7eaf0;
+  border-left: 3px solid v.$color-green;
+  border-radius: 0 10px 10px 0;
+  background: v.$white;
+
+  .img-slot {
+    width: 62px;
+    height: 62px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+  }
+
+  h3 {
+    margin: 0 0 2px;
+    color: #253044;
+    font-size: 1.0625rem;
+  }
+
+  .about-advisor-role {
+    display: block;
+    margin-bottom: 8px;
+    color: v.$color-green-dark;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin-bottom: 8px;
+    color: #687588;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  li {
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: #f3f5f8;
+    color: #697587;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    font-weight:600;
+  }
+}
+
+.about-operate {
+  h3 {
+    margin: 0 0 10px;
+    color: #27303d;
+    font-size: 1.1rem;
+  }
+
+  p {
+    max-width: 920px;
+    color: #697587;
+  }
+}
+
+.about-logo-band {
+  overflow: hidden;
+  padding: 26px 0;
+  background: v.$white;
+
+  .about-logo-track {
+    display: flex;
+    width: max-content;
+    animation: about-logo-scroll 30s linear infinite;
+
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 44px;
+    padding: 0 22px;
+  }
+
+  li {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+  }
+
+  .img-slot {
+    width: 100px;
+    height: 44px;
+    filter: grayscale(1);
+    opacity: 0.65;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
+
+    .about-logo-track {
+      animation: none;
+    }
+
+    ul[aria-hidden="true"] {
+      display: none;
+    }
+  }
+}
+
+@keyframes about-logo-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.about-demo {
+  padding: 50px 0;
+  background: v.$color-dark-gray;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 14px;
+    color: v.$white;
+  }
+
+  .btn {
+    min-width: 200px;
+    border-radius: 4px;
+  }
+}
+
+@include m.down(v.$breakpoint-tablet) {
+  .about-advisors {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include m.down(v.$breakpoint-mobile) {
+  .about-hero {
+    padding: 44px 0;
+  }
+
+  .about-team-grid,
+  .about-metrics {
+    grid-template-columns: 1fr;
+  }
+}

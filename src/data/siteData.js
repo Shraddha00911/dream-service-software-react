@@ -1,7 +1,7 @@
 export const SITE = "https://dreamservicesoftware.com";
 
-// Images are placeholders until you add files to src/assets/images/ (see README there).
-// Names below are the file names (without extension) the <ImageSlot name="..."/> looks for.
+// Image names correspond to the explicit imports in src/components/ImageSlot.jsx.
+// Unregistered images are rendered as labeled placeholders by <ImageSlot />.
 
 // Internal routes (react-router). Slugs match the WordPress URLs.
 export const menu = [
@@ -14,6 +14,7 @@ export const menu = [
           ["Dream Sales CRM", "/sales-crm"],
           ["Dream ERP", "/erp"],
           ["Dream Pulse", "/pulse"],
+          ["Dream Leads", "/dream-leads"],
           ["All Features", "/software-features"],
         ],
       },
@@ -111,9 +112,9 @@ export const personas = [
 ];
 
 export const storyStats = [
-  ["14", "Years in operation"],
-  ["1", "Same Founder since day one"],
-  ["✓", "Operator Owned No Private Equity"],
+  ["14 Years", "IN OPERATION"],
+  ["Same Founder", "SINCE DAY ONE"],
+  ["Operator Owned", "NO PRIVATE EQUITY"],
 ];
 
 export const arcFeatures = [

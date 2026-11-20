@@ -1,0 +1,16 @@
+.terms-cta {
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+}
+
+.terms-content .terms-cta {
+  display: inline-flex;
+}
+
+@media (max-width: 576px) {
+  .terms-content .terms-cta {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
