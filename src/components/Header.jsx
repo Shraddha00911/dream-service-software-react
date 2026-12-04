@@ -6,9 +6,13 @@ import ImageSlot from "./ImageSlot.jsx";
 export default function Header() {
   const [open, setOpen] = useState(false); // mobile menu
   const [openItem, setOpenItem] = useState(null); // mobile submenu
+  const [hoverOff, setHoverOff] = useState(false); // NEW: hides desktop dropdown after a click
+
   const close = () => {
     setOpen(false);
     setOpenItem(null);
+    setHoverOff(true); // NEW
+    if (document.activeElement) document.activeElement.blur(); // NEW: removes focus so :focus-within can't keep it open
   };
 
   return (
@@ -18,12 +22,16 @@ export default function Header() {
           <ImageSlot name="logo" label="Logo" alt="Dream Service Software" />
         </Link>
 
-        <nav className={`main-nav ${open ? "is-open" : ""}`} aria-label="Main">
+        <nav
+          className={`main-nav ${open ? "is-open" : ""} ${hoverOff ? "hover-off" : ""}`} // NEW: hover-off class
+          aria-label="Main"
+        >
           <ul>
             {menu.map((item) => (
               <li
                 key={item.label}
                 className={`nav-item ${item.columns || item.links ? "has-sub" : ""} ${openItem === item.label ? "sub-open" : ""}`}
+                onMouseLeave={() => setHoverOff(false)} // NEW: re-enable hover once the mouse leaves
               >
                 {item.to ? (
                   <NavLink to={item.to} onClick={close}>
@@ -34,7 +42,10 @@ export default function Header() {
                     type="button"
                     className="nav-btn"
                     aria-expanded={openItem === item.label}
-                    onClick={() => setOpenItem(openItem === item.label ? null : item.label)}
+                    onClick={() => {
+                      setHoverOff(false); // NEW
+                      setOpenItem(openItem === item.label ? null : item.label);
+                    }}
                   >
                     <span className="nav-label">{item.label}</span>
                     <span className="caret" aria-hidden="true" />
@@ -87,6 +98,7 @@ export default function Header() {
           onClick={() => {
             setOpen(!open);
             setOpenItem(null);
+            setHoverOff(false); // NEW
           }}
         >
           <span className="menu-toggle-icon" aria-hidden="true">{open ? "✖" : "☰"}</span> Menu

@@ -1,5 +1,13 @@
 @use "../abstracts/variables" as v;
 
+:where(.card, .stat-card, [class$="-card"], [class*="-card "]) {
+  transition: box-shadow 220ms ease;
+
+  &:hover {
+    box-shadow: 0 12px 30px rgba(40, 48, 61, 0.1);
+  }
+}
+
 .card,
 .stat-card {
   background: v.$white;

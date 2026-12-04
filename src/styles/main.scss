@@ -30,3 +30,17 @@
 @use "pages/testimonials";
 @use "pages/legal";
 @use "pages/terms-of-service";
+@use "pages/faq";
+@use "pages/graphing";
+@use "pages/peachtree-story";
+@use "pages/pestpac-alternative";
+
+@media (max-width: 767px) {
+  h1,
+  .h1 {
+    font-size: 2rem !important;
+  }
+  h2, .h2 {
+    font-size: 1.5rem !important;
+  }
+}

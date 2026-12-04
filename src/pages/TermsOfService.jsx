@@ -35,13 +35,17 @@ export default function TermsOfService() {
         siteVerification="Ta9fZeMt2vMblz0CtqZYRkUg8tNBKtmFi98vNNyN2f0"
       />
 
-      <section className="legal-content terms-content">
+      <section className="terms-hero">
         <div className="container">
           <h1>Terms of Service</h1>
           <Link className="btn btn-primary btn-arrow terms-cta" to="/contact">
             Show me how Dream can help
           </Link>
+        </div>
+      </section>
 
+      <section className="legal-content terms-content">
+        <div className="container">
           <p>
             These Terms of Service (“Terms”) govern (a) your access to and use of the website
             dreamservicesoftware.com (the “Site”), and (b) if you are a customer under a signed

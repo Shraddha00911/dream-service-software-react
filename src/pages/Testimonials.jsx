@@ -75,6 +75,30 @@ function CustomerLogos() {
   return (
     <section className="testimonial-logos" aria-labelledby="testimonial-logos-title">
       <div className="container">
+        <article className="testimonial-featured-story">
+          <ImageSlot
+            name="peachtree-customer-photo"
+            label="Add customer photo"
+            alt="Kerry Martin at Peachtree Pest Control"
+            className="testimonial-featured-story__image"
+          />
+          <div className="testimonial-featured-story__content">
+            <p className="testimonial-featured-story__eyebrow">Featured Customer Story</p>
+            <h2>How Peachtree Pest Control turned tech leads into $1M+ in sales</h2>
+            <div className="testimonial-featured-story__stats" aria-label="Peachtree results">
+              <p><strong>600</strong><span>won leads in 2026</span></p>
+              <p><strong>$1M+</strong><span>in sales from those leads</span></p>
+              <p><strong>100+</strong><span>opportunities a month</span></p>
+            </div>
+            <blockquote>
+              “At Peachtree Pest Control, our Service Professionals love LeadNow.”
+              <cite>Kerry Martin, Vice President of Business Development</cite>
+            </blockquote>
+            <Link className="btn btn-primary btn-arrow" to="/dream-peachtree-customer-story">
+              Read Peachtree&apos;s story
+            </Link>
+          </div>
+        </article>
         <h2 id="testimonial-logos-title">Leaders in Pest Control Trust Dream</h2>
         <ul>
           {customerLogos.map(({ image, label }) => (

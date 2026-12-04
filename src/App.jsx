@@ -24,6 +24,11 @@ import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import Testimonials from "./pages/Testimonials.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsOfService from "./pages/TermsOfService.jsx";
+import Faq from "./pages/Faq.jsx";
+import Graphing from "./pages/Graphing.jsx";
+import PeachtreeCustomerStory from "./pages/PeachtreeCustomerStory.jsx";
+import PestPacAlternative from "./pages/PestPacAlternative.jsx";
+import EvolveAlternative from "./pages/EvolveAlternative.jsx";
 
 export default function App() {
   return (
@@ -50,6 +55,11 @@ export default function App() {
           <Route path="/testimonial" element={<Testimonials />} />
           <Route path="/privacy-policy-dream-service-software" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/faq" element={<Faq />} />
+          <Route path="/graphing" element={<Graphing />} />
+          <Route path="/dream-peachtree-customer-story" element={<PeachtreeCustomerStory />} />
+          <Route path="/pestpac-alternative" element={<PestPacAlternative />} />
+          <Route path="/evolve-alternative" element={<EvolveAlternative />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/blogs/page/:page" element={<Blogs />} />
           {blogPosts.map((post) => (

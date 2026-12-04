@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import PageMetadata from "../components/PageMetadata.jsx";
 
 const pageUrl = "https://dreamservicesoftware.com/privacy-policy-dream-service-software/";
@@ -26,9 +27,17 @@ export default function PrivacyPolicy() {
         siteVerification="Ta9fZeMt2vMblz0CtqZYRkUg8tNBKtmFi98vNNyN2f0"
       />
 
-      <section className="legal-content">
+      <section className="privacy-hero">
         <div className="container">
           <h1>Privacy Policy</h1>
+          <Link className="btn btn-primary btn-arrow privacy-cta" to="/contact">
+            Show me how Dream can help
+          </Link>
+        </div>
+      </section>
+
+      <section className="legal-content">
+        <div className="container">
           <p>
             Dream Service Software (“Dream Service Software,” “we,” “us,” or “our”) operates the
             website dreamservicesoftware.com (the “Site”). This Privacy Policy explains what

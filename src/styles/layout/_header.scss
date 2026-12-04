@@ -16,7 +16,7 @@
   align-items: center;
   gap: v.$spacing-md;
   width: 100%;
-  max-width: none;
+  max-width: 1360px;
   min-height: 60px;
   padding-inline: clamp(20px, 2.2vw, 32px);
 }
@@ -97,10 +97,10 @@
 
   a {
     display: block;
-    padding: 0.45rem 1rem;
+    padding: 0.45rem 0.6rem;
     color: v.$color-gray-mid;
     border-radius: v.$radius-sm;
-    font-size: 0.92rem;
+    font-size: 0.85rem;
 
     &:hover {
       background: v.$light-green;
@@ -281,7 +281,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    margin-bottom: -40px;
+    margin-bottom: -15px;
     padding: 0.5rem 1rem;
     border: 0;
     border-radius: v.$radius-sm;
@@ -382,7 +382,7 @@
   .mega a {
     padding: 0.55rem 0;
     color: v.$color-dark;
-    font-size: 1rem;
+    font-size: 0.85rem;
 
     &:hover {
       background: none;
@@ -423,4 +423,8 @@
   .menu-toggle {
     font-size: 1.15rem;
   }
+}
+.main-nav.hover-off .nav-item .mega,
+.main-nav.hover-off .nav-item .dropdown {
+  display: none !important;
 }

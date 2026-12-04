@@ -24,13 +24,14 @@ import whatsappIcon from "../assets/images/icon-whatsapp.png";
 import quacitoLogo from "../assets/images/logo-quacito.png";
 import logo from "../assets/images/logo.png";
 import nitesh from "../assets/images/nitesh.jpg";
+import peachtreeCustomerPhoto from "../assets/images/peachtree.jpg";
 import platformChart from "../assets/images/platform-chart.png";
 import routePlanningDay from "../assets/images/route-planning-day.png";
 import routePlanningOptimizer from "../assets/images/route-planning-optimizer.jpg";
 import doorToDoorTerritory from "../assets/images/plan-price.jpg";
 import playStoreBadge from "../assets/images/playstore.png";
 import rickey from "../assets/images/rickey.jpg";
-import sameer from "../assets/images/sameer.jpg";
+import sameer from "../assets/images/sameer.jpg"; 
 import doorToDoorClosing from "../assets/images/sell-take.jpg";
 import doorToDoorBackOffice from "../assets/images/signed-door.jpg";
 import dissatisfiedStat from "../assets/images/stat-dissatisfied.png";
@@ -70,6 +71,7 @@ const images = {
   "logo-quacito": quacitoLogo,
   logo,
   nitesh,
+  "peachtree-customer-photo": peachtreeCustomerPhoto,
   "platform-chart": platformChart,
   "route-planning-day": routePlanningDay,
   "route-planning-optimizer": routePlanningOptimizer,

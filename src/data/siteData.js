@@ -60,6 +60,8 @@ export const menu = [
     label: "Why Dream",
     links: [
       ["Built by Operators", "/about-us"],
+      ["PestPac Alternative", "/pestpac-alternative"],
+      ["Evolve Alternative", "/evolve-alternative"],
       ["Customer Results", "/testimonial"],
     ],
   },

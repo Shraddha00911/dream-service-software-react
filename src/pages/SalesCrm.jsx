@@ -148,6 +148,12 @@ const featureIcons = {
       <path d="m13 2.5-8 11h6l-1 8 9-12h-6z" />
     </>
   ),
+  leads: (
+    <>
+      <path d="M4 20h16" />
+      <path d="M7 16v-5M12 16V6M17 16v-8" />
+    </>
+  ),
 };
 
 function FeatureIcon({ name }) {
