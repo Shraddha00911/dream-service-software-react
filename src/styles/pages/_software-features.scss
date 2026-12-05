@@ -1,0 +1,299 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.software-features-page {
+  color: #647184;
+}
+
+.software-features-hero {
+  padding: 48px 0 54px;
+  background: #27343d;
+  color: v.$white;
+  text-align: center;
+
+  .container {
+    max-width: 860px;
+  }
+
+  h1 {
+    max-width: 760px;
+    margin: 0 auto 20px;
+    color: v.$white;
+    font-size: clamp(2.1rem, 3.5vw, 3rem);
+    line-height: 1.12;
+  }
+
+  p {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    color: #d5dce3;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+}
+
+.software-features-content {
+  max-width: 1188px;
+  padding-top: 48px;
+  padding-bottom: 56px;
+}
+
+.software-eyebrow {
+  margin: 0 0 12px;
+  color: v.$color-green-dark;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.software-group-intro {
+  max-width: 1000px;
+  margin: 0 0 16px;
+  color: #748093;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.software-product-grid,
+.software-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.software-product-grid {
+  margin-bottom: 30px;
+}
+
+.software-product-card,
+.software-feature-card {
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #e5e9ef;
+  border-radius: 10px;
+  background: v.$white;
+}
+
+.software-product-card {
+  border-left: 3px solid v.$color-green;
+  padding: 16px 18px 16px 20px;
+
+  h2 {
+    margin: 0 0 3px;
+    color: #263345;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .software-product-headline {
+    margin-bottom: 5px;
+    color: v.$color-green-dark;
+    font-size: 0.89rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  a {
+    color: v.$color-green-dark;
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    &:hover {
+      color: #24784f;
+      text-decoration: underline;
+    }
+  }
+}
+
+.software-feature-group {
+  margin-top: 28px;
+  scroll-margin-top: 100px;
+}
+
+.software-feature-card {
+  scroll-margin-top: 100px;
+
+  h3 {
+    margin: 0 0 6px;
+    color: #263345;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0 0 8px;
+    color: #748093;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  a {
+    color: v.$color-green-dark;
+    font-size: 1rem;
+    font-weight: 700;
+
+    &:hover {
+      color: #24784f;
+      text-decoration: underline;
+    }
+  }
+}
+
+.software-trust {
+  padding: 48px 0 42px;
+  background: #f6f8fb;
+
+  .container {
+    max-width: 980px;
+  }
+}
+
+.software-review {
+  margin: 0 auto 24px;
+  padding: 22px 24px;
+  border-left: 3px solid v.$color-green;
+  border-radius: 4px;
+  background: #eaf5f0;
+
+  p {
+    margin: 0 0 8px;
+    color: #263345;
+    font-size: clamp(1.05rem, 2vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  cite {
+    color: v.$color-green-dark;
+    font-size: 1rem;
+    font-style: normal;
+  }
+}
+
+.software-trust-label {
+  margin: 0 0 18px;
+  color: #929dac;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.software-trust-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .img-slot {
+    max-width: 140px;
+    max-height: 54px;
+    filter: grayscale(100%);
+    opacity: 0.72;
+    object-fit: contain;
+  }
+}
+
+.software-features-cta {
+  padding: 68px 0 72px;
+  background: #27343d;
+  color: v.$white;
+  text-align: center;
+
+  .container {
+    max-width: 780px;
+  }
+
+  .software-eyebrow {
+    margin-bottom: 12px;
+    color: v.$color-green;
+  }
+
+  h2 {
+    margin: 0 auto 14px;
+    color: v.$white;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  p:not(.software-eyebrow) {
+    max-width: 590px;
+    margin: 0 auto 24px;
+    color: #d5dce3;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+
+@include m.down(v.$breakpoint-tablet) {
+  .software-features-hero {
+    padding: 44px 0 48px;
+  }
+
+  .software-features-content {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .software-feature-group {
+    margin-top: 26px;
+  }
+}
+
+@include m.down(v.$breakpoint-mobile) {
+  .software-features-hero {
+    padding: 40px 0 44px;
+
+    h1 {
+      font-size: clamp(1.85rem, 8vw, 2.4rem);
+    }
+  }
+
+  .software-product-grid,
+  .software-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .software-product-grid {
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .software-feature-grid {
+    gap: 10px;
+  }
+
+  .software-trust {
+    padding: 36px 0;
+  }
+
+  .software-review {
+    padding: 18px;
+  }
+
+  .software-trust-logos {
+    flex-wrap: wrap;
+    gap: 20px 28px;
+
+    .img-slot {
+      max-width: 112px;
+      max-height: 44px;
+    }
+  }
+
+  .software-features-cta {
+    padding: 52px 0;
+  }
+}

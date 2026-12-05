@@ -1,0 +1,54 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.pulse-proof-bar {
+  background: #202833;
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1188px;
+  }
+
+  p {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 14px 20px;
+    color: #aab4c2;
+    font-size: 1rem;
+    line-height: 1.45;
+    text-align: center;
+
+    & + p {
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    span {
+      flex: 0 0 auto;
+      color: v.$color-green;
+      font-weight: 700;
+    }
+  }
+}
+
+@include m.down(v.$breakpoint-tablet) {
+  .pulse-proof-bar {
+    .container {
+      grid-template-columns: 1fr;
+    }
+
+    p {
+      justify-content: flex-start;
+      text-align: left;
+
+      & + p {
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        border-left: 0;
+      }
+    }
+  }
+}

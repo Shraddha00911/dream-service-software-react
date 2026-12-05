@@ -1,0 +1,275 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.graphing-page {
+  color: #647184;
+}
+
+.graphing-hero {
+  padding: 58px 0 62px;
+  background: #27343d;
+  color: v.$white;
+  text-align: center;
+
+  .container {
+    max-width: 930px;
+  }
+
+  h1 {
+    max-width: 850px;
+    margin: 0 auto 14px;
+    color: v.$white;
+    font-size: clamp(2.2rem, 3.8vw, 3.1rem);
+    line-height: 1.1;
+  }
+
+  .container > p:not(.graphing-eyebrow) {
+    max-width: 700px;
+    margin: 0 auto 24px;
+    color: #d5dce3;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+
+.graphing-eyebrow {
+  margin: 0 0 12px;
+  color: v.$color-green-dark;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.graphing-hero .graphing-eyebrow,
+.graphing-cta .graphing-eyebrow {
+  color: v.$color-green;
+}
+
+.graphing-section {
+  padding: 50px 0 54px;
+  background: #f6f8fb;
+
+  &--white {
+    background: v.$white;
+  }
+}
+
+.graphing-layout {
+  max-width: 1280px;
+}
+
+.graphing-layout--narrow .graphing-copy {
+  max-width: 680px;
+}
+
+.graphing-copy {
+  max-width: 100%;
+
+  h2 {
+    margin: 0 0 14px;
+    color: #28303d;
+    font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+    line-height: 1.15;
+  }
+
+  p:not(.graphing-eyebrow) {
+    margin: 0 0 12px;
+    color: #748093;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  a {
+    color: v.$color-green-dark;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.graphing-callout {
+  max-width: 560px;
+  margin-top: 16px !important;
+  padding-top: 13px;
+  border-top: 1px solid #dfe5eb;
+  color: #435065 !important;
+  font-size: 1rem !important;
+  font-weight: 600;
+}
+
+.graphing-testimonial {
+  padding: 52px 0 44px;
+  background: v.$white;
+  text-align: center;
+
+  blockquote {
+    max-width: 980px;
+    margin: 0 auto 28px;
+    padding: 20px 24px;
+    border-left: 3px solid v.$color-green;
+    border-radius: 4px;
+    background: #eaf5f0;
+    text-align: left;
+
+    p {
+      margin: 0 0 8px;
+      color: #263345;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    cite {
+      color: v.$color-green-dark;
+      font-size: 0.75rem;
+      font-style: normal;
+    }
+  }
+}
+
+.graphing-trust-label {
+  margin: 0 0 16px;
+  color: #929dac;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.graphing-trust-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .img-slot {
+    max-width: 130px;
+    max-height: 48px;
+    filter: grayscale(100%);
+    opacity: 0.72;
+    object-fit: contain;
+  }
+}
+
+.graphing-faq {
+  padding: 58px 0 64px;
+  background: #f6f8fb;
+
+  h2 {
+    margin: 0 0 22px;
+    color: #28303d;
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  }
+}
+
+.graphing-faq-list {
+  border-top: 1px solid #e3e8ee;
+}
+
+.graphing-faq-item {
+  border-bottom: 1px solid #e3e8ee;
+
+  summary {
+    position: relative;
+    padding: 15px 34px 15px 0;
+    color: #344054;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 5px;
+      display: grid;
+      place-items: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #eaf7f1;
+      color: v.$color-green-dark;
+      content: "+";
+      transform: translateY(-50%);
+    }
+  }
+
+  &[open] summary {
+    color: v.$color-green-dark;
+
+    &::after {
+      content: "−";
+    }
+  }
+
+  p {
+    max-width: 920px;
+    margin: 0;
+    padding: 0 32px 16px 0;
+    color: #748093;
+    font-size: 0.79rem;
+    line-height: 1.6;
+  }
+}
+
+.graphing-cta {
+  padding: 62px 0 68px;
+  background: #27343d;
+  color: v.$white;
+  text-align: center;
+
+  .container {
+    max-width: 850px;
+  }
+
+  h2 {
+    margin: 0 auto 14px;
+    color: v.$white;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+  }
+
+  .container > p:not(.graphing-eyebrow) {
+    max-width: 650px;
+    margin: 0 auto 24px;
+    color: #d5dce3;
+  }
+}
+
+@include m.down(v.$breakpoint-tablet) {
+  .graphing-hero {
+    padding: 50px 0 54px;
+  }
+}
+
+@include m.down(v.$breakpoint-mobile) {
+  .graphing-hero {
+    padding: 44px 0 48px;
+  }
+
+  .graphing-section {
+    padding: 42px 0 46px;
+  }
+
+  .graphing-trust-logos {
+    flex-wrap: wrap;
+    gap: 18px 26px;
+
+    .img-slot {
+      max-width: 105px;
+      max-height: 40px;
+    }
+  }
+
+  .graphing-faq,
+  .graphing-cta {
+    padding: 46px 0 50px;
+  }
+}

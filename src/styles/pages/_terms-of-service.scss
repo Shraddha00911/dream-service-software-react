@@ -1,0 +1,88 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.terms-page {
+  background: v.$white;
+}
+
+.terms-hero {
+  padding: 5rem 0;
+  background: #273344;
+  color: v.$white;
+  text-align: center;
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    margin: 0 0 18px;
+    color: v.$white;
+    font-size: clamp(1.65rem, 3vw, 3.5rem);
+    line-height: 1.2;
+  }
+}
+
+.terms-cta {
+  justify-content: space-between;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.terms-content {
+  padding-top: 38px;
+  padding-bottom: 58px;
+}
+
+.privacy-page {
+  background: v.$white;
+}
+
+.privacy-hero {
+  padding: 5rem 0;
+  background: #273344;
+  color: v.$white;
+  text-align: center;
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    margin: 0 0 18px;
+    color: v.$white;
+    font-size: clamp(1.65rem, 3vw, 3.5rem);
+    line-height: 1.2;
+  }
+}
+
+.privacy-cta {
+  justify-content: space-between;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+@include m.down(v.$breakpoint-mobile) {
+  .terms-hero {
+    min-height: 112px;
+    padding: 34px 16px 28px;
+  }
+
+  .privacy-hero {
+    min-height: 112px;
+    padding: 34px 16px 28px;
+  }
+
+  .terms-cta,
+  .privacy-cta {
+    width: min(254px, 100%);
+  }
+
+  .terms-content {
+    padding-top: 28px;
+  }
+}
