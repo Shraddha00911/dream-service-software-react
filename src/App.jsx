@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
@@ -20,7 +20,6 @@ import Dispatching from "./pages/Dispatching.jsx";
 import Blogs from "./pages/Blogs.jsx";
 import BlogPost from "./pages/BlogPost.jsx";
 import { blogPosts } from "./data/blogPosts.js";
-import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import Testimonials from "./pages/Testimonials.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsOfService from "./pages/TermsOfService.jsx";
@@ -29,6 +28,13 @@ import Graphing from "./pages/Graphing.jsx";
 import PeachtreeCustomerStory from "./pages/PeachtreeCustomerStory.jsx";
 import PestPacAlternative from "./pages/PestPacAlternative.jsx";
 import EvolveAlternative from "./pages/EvolveAlternative.jsx";
+import NotFound from "./pages/NotFound.jsx";
+import PestControlSoftwareLandingPage from "./pages/PestControlSoftwareLandingPage.jsx";
+import PestWorldEvent from "./pages/PestWorldEvent.jsx";
+import LeadNowHelp from "./pages/LeadNowHelp.jsx";
+import LeadNowSwitch from "./pages/LeadNowSwitch.jsx";
+import LeadNowUseCases from "./pages/LeadNowUseCases.jsx";
+import LeadNowLearnMore from "./pages/LeadNowLearnMore.jsx";
 
 export default function App() {
   return (
@@ -37,6 +43,13 @@ export default function App() {
       <Header />
       <main id="content">
         <Routes>
+          <Route path="/leadnow/help" element={<LeadNowHelp />} />
+          <Route path="/leadnow-help" element={<LeadNowHelp />} />
+          <Route path="/leadnow/switch" element={<LeadNowSwitch />} />
+          <Route path="/leadnow/use-cases" element={<LeadNowUseCases />} />
+          <Route path="/leadnow-learn-more" element={<LeadNowLearnMore />} />
+          <Route path="/events/pestworld-2026" element={<PestWorldEvent />} />
+          <Route path="/lp/pest-control-software" element={<PestControlSoftwareLandingPage />} />
           <Route path="/" element={<Home />} />
           <Route path="/sales-crm" element={<SalesCrm />} />
           <Route path="/erp" element={<Erp />} />
@@ -69,8 +82,7 @@ export default function App() {
               element={<BlogPost slug={post.slug} />}
             />
           ))}
-          {/* All other pages: replace PlaceholderPage with real page components as you build them */}
-          <Route path="*" element={<PlaceholderPage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

@@ -73,8 +73,8 @@ export default function Header() {
 
                 {item.links && (
                   <ul className="dropdown">
-                    {item.links.map(([t, to]) => (
-                      <li key={t}>
+                    {item.links.map(([t, to, hidden]) => (
+                      <li key={t} hidden={hidden}>
                         <Link to={to} onClick={close}>{t}</Link>
                       </li>
                     ))}

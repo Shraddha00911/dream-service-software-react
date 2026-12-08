@@ -13,6 +13,8 @@ npm run build    # production build in /dist
 ## Structure
 
 - `src/data/siteData.js` – all text, menu links, image URLs (edit content here)
+- `src/data/blog-content/<slug>.html` – individual blog article bodies; edit the matching slug file for each article
+- `src/data/blogPosts.js` – blog titles, summaries, dates, and other article metadata
 - `src/components/Header.jsx`, `Footer.jsx` – mega menu, mobile menu, footer
 - `src/pages/Home.jsx` – homepage sections
 - `src/pages/Contact.jsx` – demo form (connect to your API in `onSubmit`)

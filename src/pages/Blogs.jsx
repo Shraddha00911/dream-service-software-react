@@ -14,13 +14,21 @@ function BlogCard({ post }) {
         className="blog-card__image-link"
         to={`/${post.slug}/`}
         aria-label={`Read ${post.cardTitle}`}
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <ImageSlot name={post.imageName} alt={post.imageAlt} />
+        <ImageSlot name="blog-hero" alt={post.imageAlt} />
       </Link>
       <div className="blog-card__content">
         <p className="blog-card__eyebrow">{post.categories[0]}</p>
         <h2>
-          <Link to={`/${post.slug}/`}>{post.cardTitle}</Link>
+          <Link
+            to={`/${post.slug}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {post.cardTitle}
+          </Link>
         </h2>
         <p className="blog-card__excerpt">{post.excerpt}</p>
         <div className="blog-card__footer">
@@ -32,7 +40,12 @@ function BlogCard({ post }) {
               timeZone: "UTC",
             })}
           </time>
-          <Link className="blog-card__read-more" to={`/${post.slug}/`}>
+          <Link
+            className="blog-card__read-more"
+            to={`/${post.slug}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Read article <span aria-hidden="true">→</span>
           </Link>
         </div>

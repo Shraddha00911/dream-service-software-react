@@ -185,7 +185,7 @@ export default function PeachtreeCustomerStory() {
           <div>
             <Link to="/testimonial"><strong>More customer stories</strong><span>What operators running Dream say.</span></Link>
             <Link to="/leadnow"><strong>LeadNow</strong><span>The app Peachtree’s techs use to send leads.</span></Link>
-            <a href="https://dreamservicesoftware.com/leadnow/use-cases/"><strong>LeadNow use cases</strong><span>Leads techs find on visits, and how the office handles them.</span></a>
+            <a href="/leadnow/use-cases/"><strong>LeadNow use cases</strong><span>Leads techs find on visits, and how the office handles them.</span></a>
           </div>
         </div>
       </section>

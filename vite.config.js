@@ -6,6 +6,13 @@ import { fileURLToPath } from "node:url";
 import { BLOGS_PER_PAGE, blogArchiveMetadata, blogPosts } from "./src/data/blogPosts.js";
 import { pestpacAlternativeStructuredFaqs } from "./src/data/pestpacAlternative.js";
 import { evolveAlternativeStructuredFaqs } from "./src/data/evolveAlternative.js";
+import {
+  createPestControlCrmSchema,
+  decodeHtmlEntities,
+  extractPestControlCrmFaqs,
+} from "./src/data/pestControlCrmSchema.js";
+import { createPestWorldSchema } from "./src/data/pestWorldSchema.js";
+import { pestWorldEventStructuredData } from "./src/data/pestWorldEventSchema.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const hubSpotEmbed = `<!-- Start of HubSpot Embed Code -->
@@ -19,6 +26,11 @@ const routeDirectories = new Set([
   "/customer-portal",
   "/dream-leads",
   "/leadnow",
+  "/leadnow/help",
+  "/leadnow/switch",
+  "/leadnow/use-cases",
+  "/leadnow-learn-more",
+  "/leadnow-help",
   "/commercial-sales",
   "/door-to-door",
   "/termite-inspection-report-software",
@@ -38,6 +50,8 @@ const routeDirectories = new Set([
   "/dream-peachtree-customer-story",
   "/pestpac-alternative",
   "/evolve-alternative",
+  "/lp/pest-control-software",
+  "/events/pestworld-2026",
 ]);
 
 const siteName =
@@ -76,39 +90,12 @@ const siteNavigation = [
   ["faq", "FAQ", "/faq/"],
 ];
 
-function decodeHtmlEntities(value) {
-  const namedEntities = {
-    amp: "&",
-    apos: "'",
-    hellip: "…",
-    laquo: "«",
-    ldquo: "“",
-    lsquo: "‘",
-    mdash: "—",
-    nbsp: " ",
-    ndash: "–",
-    quot: '"',
-    raquo: "»",
-    rdquo: "”",
-    rsquo: "’",
-  };
-
-  return value.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, reference) => {
-    if (reference.startsWith("#x")) {
-      return String.fromCodePoint(parseInt(reference.slice(2), 16));
-    }
-    if (reference.startsWith("#")) {
-      return String.fromCodePoint(parseInt(reference.slice(1), 10));
-    }
-    return namedEntities[reference.toLowerCase()] || entity;
-  });
-}
-
 function createSiteSchema(canonical, title, categories = [], description = "") {
   const pageUrl = new URL(canonical);
   const isPeachtreeStory = pageUrl.pathname === "/customer-stories/peachtree-pest-control/";
   const isPestpacAlternative = pageUrl.pathname === "/pestpac-alternative/";
   const isEvolveAlternative = pageUrl.pathname === "/evolve-alternative";
+  const isPestControlCrm = pageUrl.pathname === "/pest-control-crm/";
   const graph = [
     ...siteNavigation.map(([id, name, path]) => ({
       "@type": "SiteNavigationElement",
@@ -136,6 +123,7 @@ function createSiteSchema(canonical, title, categories = [], description = "") {
         "https://www.linkedin.com/company/dream-service-software",
         "https://www.instagram.com/dreamservicesoftware/",
       ],
+      ...(isPestControlCrm ? { ownershipFundingInfo: "Still privately owned." } : {}),
       logo: {
         "@type": "ImageObject",
         url: "https://dreamservicesoftware.com/wp-content/uploads/2021/10/DSS-logo-1.png",
@@ -323,14 +311,22 @@ function addSiteTags() {
       order: "pre",
       handler(html) {
         const { canonical, title, description } = getPageMetadata(html);
+        const isPestWorldEvent =
+          new URL(canonical).pathname.replace(/\/$/, "") === "/events/pestworld-2026";
+        const structuredData = isPestWorldEvent
+          ? pestWorldEventStructuredData
+          : createSiteSchema(canonical, title, [], description);
 
         return {
           html: html.replace(/<\/head>/i, `${hubSpotEmbed}\n</head>`),
           tags: [
             {
               tag: "script",
-              attrs: { type: "application/ld+json" },
-              children: JSON.stringify(createSiteSchema(canonical, title, [], description)),
+              attrs: {
+                type: "application/ld+json",
+                ...(isPestWorldEvent ? { id: "pestworld-event-jsonld" } : {}),
+              },
+              children: JSON.stringify(structuredData),
               injectTo: "head",
             },
             {
@@ -481,6 +477,9 @@ function renderBlogHead(metadata, links, scripts) {
     meta("property", "og:image:type", metadata.openGraphImageType),
     meta("name", "author", metadata.author),
     meta("name", "twitter:card", "summary_large_image"),
+    meta("name", "twitter:title", metadata.title),
+    meta("name", "twitter:description", metadata.description),
+    meta("name", "twitter:image", metadata.openGraphImage),
     meta("name", "twitter:label1", metadata.author ? "Written by" : "Est. reading time"),
     meta("name", "twitter:data1", metadata.author || metadata.twitterReadingTime),
     meta(
@@ -493,51 +492,125 @@ function renderBlogHead(metadata, links, scripts) {
     ...scripts,
   ];
 
-  const siteSchema = `<script type="application/ld+json">${JSON.stringify(
-    createSiteSchema(metadata.canonical, metadata.title, metadata.categories, metadata.description)
-  )}</script>`;
+  const schema =
+    metadata.slug === "pestworld-2026-recap"
+      ? createPestWorldSchema(metadata)
+      : createSiteSchema(
+          metadata.canonical,
+          metadata.title,
+          metadata.categories,
+          metadata.description
+        );
+
+  if (metadata.slug === "pest-control-crm") {
+    const pestControlCrmSchema = createPestControlCrmSchema({
+      ...metadata,
+      faqs: metadata.blogFaqs,
+    });
+    for (const node of pestControlCrmSchema["@graph"]) {
+      const existingNodeIndex = schema["@graph"].findIndex(
+        ({ "@id": existingId }) => existingId === node["@id"]
+      );
+      if (existingNodeIndex === -1) {
+        schema["@graph"].push(node);
+      } else {
+        schema["@graph"][existingNodeIndex] = node;
+      }
+    }
+  }
+
+  const schemaId =
+    metadata.slug === "pest-control-crm"
+      ? ' id="pest-control-crm-jsonld"'
+      : metadata.slug === "pestworld-2026-recap"
+        ? ' id="blog-jsonld"'
+        : "";
+  const siteSchema = `<script type="application/ld+json"${schemaId}>${JSON.stringify(schema)}</script>`;
 
   return `<head>\n    ${tags.filter(Boolean).join("\n    ")}\n    ${siteSchema}\n    ${hubSpotEmbed}\n  </head>`;
+}
+
+async function getBlogPageMetadata(post) {
+  const blogFaqs =
+    post.slug === "pest-control-crm"
+      ? extractPestControlCrmFaqs(
+          await readFile(
+            resolve(root, "src", "data", "blog-content", "pest-control-crm.html"),
+            "utf8"
+          )
+        )
+      : undefined;
+
+  return {
+    ...post,
+    slug: post.slug,
+    ...(blogFaqs ? { blogFaqs } : {}),
+    canonical: `https://dreamservicesoftware.com/${post.slug}/`,
+    twitterReadingTime: post.readingTime,
+    openGraphImageWidth: "1568",
+    openGraphImageHeight: "627",
+    openGraphImageType: "image/jpeg",
+  };
+}
+
+function getBlogHeadResources(html) {
+  const existingHead = html.match(/<head>[\s\S]*?<\/head>/i)?.[0];
+  if (!existingHead) {
+    throw new Error("Cannot generate blog page metadata: the HTML has no head element.");
+  }
+
+  const links = [...existingHead.matchAll(/<link\b[^>]*>/gi)]
+    .map(([tag]) => tag)
+    .filter((tag) => !/\brel=["']canonical["']/i.test(tag));
+  const scripts = [...existingHead.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)]
+    .map(([tag]) => tag)
+    .filter(
+      (tag) =>
+        !/\bid=["']hs-script-loader["']/i.test(tag) &&
+        !/\btype=["']application\/ld\+json["']/i.test(tag)
+    );
+
+  return { links, scripts };
 }
 
 function emitBlogStaticPages() {
   return {
     name: "emit-blog-static-pages",
+    transformIndexHtml: {
+      order: "post",
+      async handler(html, context) {
+        const pathname = new URL(
+          context.originalUrl || context.path,
+          "http://localhost"
+        ).pathname.replace(/\/$/, "");
+        const post = blogPosts.find(({ slug }) => pathname === `/${slug}`);
+        if (!post) {
+          return html;
+        }
+
+        const metadata = await getBlogPageMetadata(post);
+        const { links, scripts } = getBlogHeadResources(html);
+        return html.replace(
+          /<head>[\s\S]*?<\/head>/i,
+          renderBlogHead(metadata, links, scripts)
+        );
+      },
+    },
     async writeBundle(options) {
       const outputDirectory = resolve(root, options.dir || "dist");
       const archivePath = resolve(outputDirectory, "blogs", "index.html");
       const archiveHtml = await readFile(archivePath, "utf8");
-      const existingHead = archiveHtml.match(/<head>[\s\S]*?<\/head>/i)?.[0];
-      if (!existingHead) {
-        throw new Error("Cannot generate blog pages: the archive HTML has no head element.");
-      }
-
-      const links = [...existingHead.matchAll(/<link\b[^>]*>/gi)]
-        .map(([tag]) => tag)
-        .filter((tag) => !/\brel=["']canonical["']/i.test(tag));
-      const scripts = [...existingHead.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)]
-        .map(([tag]) => tag)
-        .filter(
-          (tag) =>
-            !/\bid=["']hs-script-loader["']/i.test(tag) &&
-            !/\btype=["']application\/ld\+json["']/i.test(tag)
-        );
+      const { links, scripts } = getBlogHeadResources(archiveHtml);
       const withHead = (metadata) =>
         archiveHtml.replace(/<head>[\s\S]*?<\/head>/i, renderBlogHead(metadata, links, scripts));
 
       for (const post of blogPosts) {
         const filePath = resolve(outputDirectory, post.slug, "index.html");
         await mkdir(dirname(filePath), { recursive: true });
+
         await writeFile(
           filePath,
-          withHead({
-            ...post,
-            canonical: `https://dreamservicesoftware.com/${post.slug}/`,
-            twitterReadingTime: post.readingTime,
-            openGraphImageWidth: "1568",
-            openGraphImageHeight: "627",
-            openGraphImageType: "image/jpeg",
-          }),
+          withHead(await getBlogPageMetadata(post)),
           "utf8"
         );
       }
@@ -559,6 +632,25 @@ function emitBlogStaticPages() {
   };
 }
 
+function emitNotFoundPage() {
+  return {
+    name: "emit-not-found-page",
+    async writeBundle(options) {
+      const outputDirectory = resolve(root, options.dir || "dist");
+      const indexHtml = await readFile(resolve(outputDirectory, "index.html"), "utf8");
+      const notFoundHtml = indexHtml
+        .replace(/<title>[\s\S]*?<\/title>/i, "<title>Page Not Found | Dream Service Software</title>")
+        .replace(
+          /<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i,
+          '<meta name="robots" content="noindex, nofollow" />'
+        )
+        .replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/i, "");
+
+      await writeFile(resolve(outputDirectory, "404.html"), notFoundHtml, "utf8");
+    },
+  };
+}
+
 export default defineConfig({
 //base: '/staging/',
   plugins: [
@@ -570,6 +662,7 @@ export default defineConfig({
       configurePreviewServer: rewriteRouteDirectoryRequests,
     },
     emitBlogStaticPages(),
+    emitNotFoundPage(),
   ],
   server: { port: 5173, open: true },
   css: { preprocessorOptions: { scss: { api: "modern-compiler" } } },
@@ -584,6 +677,11 @@ export default defineConfig({
         customerPortal: resolve(root, "customer-portal/index.html"),
         dreamLeads: resolve(root, "dream-leads/index.html"),
         leadNow: resolve(root, "leadnow/index.html"),
+        leadNowHelp: resolve(root, "leadnow/help/index.html"),
+        leadNowSwitch: resolve(root, "leadnow/switch/index.html"),
+        leadNowUseCases: resolve(root, "leadnow/use-cases/index.html"),
+        leadNowLearnMore: resolve(root, "leadnow-learn-more/index.html"),
+        leadNowHelpAlias: resolve(root, "leadnow-help/index.html"),
         commercialSales: resolve(root, "commercial-sales/index.html"),
         doorToDoor: resolve(root, "door-to-door/index.html"),
         termiteInspection: resolve(root, "termite-inspection-report-software/index.html"),
@@ -598,6 +696,8 @@ export default defineConfig({
         peachtreeCustomerStory: resolve(root, "dream-peachtree-customer-story/index.html"),
         pestpacAlternative: resolve(root, "pestpac-alternative/index.html"),
         evolveAlternative: resolve(root, "evolve-alternative/index.html"),
+        pestControlSoftwareLanding: resolve(root, "lp/pest-control-software/index.html"),
+        pestWorldEvent: resolve(root, "events/pestworld-2026/index.html"),
       },
     },
   },

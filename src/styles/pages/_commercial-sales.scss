@@ -70,10 +70,7 @@
 .commercial-story {
   padding: 48px 0 52px;
 
-  .container {
-    max-width: 1100px;
-  }
-
+ 
   &--soft {
     background: #f6f8fb;
   }
@@ -98,7 +95,7 @@
   }
 
   &__copy {
-    max-width: 920px;
+    
 
     &--narrow {
       max-width: 570px;
@@ -278,8 +275,7 @@
     details p {
       margin: 0;
       padding: 0 34px 16px 0;
-      color: v.$color-muted;
-      font-size: 1rem;
+      font-size: 0.9rem;
       line-height: 1.55;
     }
   }

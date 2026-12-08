@@ -1,0 +1,35 @@
+@use "../abstracts/variables" as v;
+
+.not-found {
+  display: grid;
+  min-height: 55vh;
+  place-items: center;
+  padding: 5rem 0;
+  background: v.$color-light-gray;
+  text-align: center;
+}
+
+.not-found__content {
+  max-width: 720px;
+}
+
+.not-found__code {
+  margin: 0 0 0.75rem;
+  color: v.$color-green;
+  font-size: clamp(5rem, 15vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+}
+
+.not-found .lead {
+  margin: 1rem auto 0;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}

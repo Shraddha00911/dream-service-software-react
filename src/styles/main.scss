@@ -34,6 +34,18 @@
 @use "pages/graphing";
 @use "pages/peachtree-story";
 @use "pages/pestpac-alternative";
+@use "pages/not-found";
+@use "pages/pest-control-software-landing";
+@use "pages/pestworld-event";
+@use "pages/leadnow-help";
+@use "pages/leadnow-switch";
+@use "pages/leadnow-use-cases";
+@use "pages/leadnow-learn-more";
+
+table,
+table * {
+  font-size: 0.7rem !important;
+}
 
 @media (max-width: 767px) {
   h1,

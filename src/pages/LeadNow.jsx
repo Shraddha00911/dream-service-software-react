@@ -99,19 +99,19 @@ const existingLeadNowLinks = [
     title: "Switch to the new app",
     description: "How to move your team over.",
     label: "How to switch",
-    href: "https://dreamservicesoftware.com/leadnow/switch",
+    href: "/leadnow/switch/",
   },
   {
     title: "Help guide",
     description: "Dashboard, leads, branches, users and settings.",
     label: "Open the help guide",
-    href: "https://dreamservicesoftware.com/leadnow/help",
+    href: "/leadnow/help/",
   },
   {
     title: "Use cases",
     description: "Leads techs find on visits, and how the office handles them.",
     label: "See the use cases",
-    href: "https://dreamservicesoftware.com/leadnow/use-cases/",
+    href: "/leadnow/use-cases/",
   },
 ];
 
@@ -119,22 +119,26 @@ const moreLeadNowLinks = [
   {
     title: "How LeadNow works",
     description: "The app, the office portal and reports.",
-    href: "https://dreamservicesoftware.com/leadnow/learn-more",
+    label: "See how it works",
+    href: "/leadnow-learn-more/",
   },
   {
     title: "Use cases",
     description: "How customers use it.",
-    href: "https://dreamservicesoftware.com/leadnow/use-cases/",
+    label: "See the use cases",
+    href: "/leadnow/use-cases/",
   },
   {
     title: "Switch to the new app",
     description: "Moving your team over.",
-    href: "https://dreamservicesoftware.com/leadnow/switch",
+    label: "How to switch",
+    href: "/leadnow/switch/",
   },
   {
     title: "Help guide",
     description: "Every screen in the office portal.",
-    href: "https://dreamservicesoftware.com/leadnow/help",
+    label: "Open the help guide",
+    href: "/leadnow/help/",
   },
 ];
 
@@ -253,7 +257,7 @@ export default function LeadNow() {
             </Link>
             <p>
               Already using LeadNow?{" "}
-              <a href="https://dreamservicesoftware.com/leadnow/switch.html">
+              <a href="/leadnow/switch/">
                 Get the new app <span aria-hidden="true">→</span>
               </a>
             </p>
@@ -356,6 +360,9 @@ export default function LeadNow() {
               <a className="leadnow-link-card" href={item.href} key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
+                <span>
+                  {item.label} <span aria-hidden="true">→</span>
+                </span>
               </a>
             ))}
           </div>

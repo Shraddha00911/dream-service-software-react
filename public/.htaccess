@@ -1,8 +1,12 @@
 <IfModule mod_rewrite.c>
+  ErrorDocument 404 /staging/404.html
   RewriteEngine On
   RewriteBase /staging/
+  RewriteRule ^pest-control-compliance-software/?$ https://dreamservicesoftware.com/how-is-our-pest-control-business-software-different/ [R=301,L]
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /staging/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^(contact|testimonial|blogs/page/1)/?$ index.html [L]
+  RewriteRule . - [R=404,L]
 </IfModule>

@@ -153,7 +153,7 @@ function ComparisonTable() {
 
 function CapabilityComparison() {
   return (
-    <details className="pestpac-capability-accordion" open>
+    <details className="pestpac-capability-accordion" >
       <summary>See the full feature capability comparison (Dream vs PestPac)</summary>
       <div
         className="pestpac-capability-accordion__table-wrap"
@@ -208,11 +208,9 @@ export default function PestPacAlternative() {
 
       <header className="pestpac-hero">
         <div className="container">
-          <p className="pestpac-eyebrow">A sales layer built for pest control</p>
           <h1>{pestpacAlternativeMetadata.h1}</h1>
           <p className="pestpac-hero__intro">
-            Dream Sales CRM connects lead management and sales to the service operation that
-            follows, while letting you keep your current system in place.
+            Dream Sales CRM puts everything on one record between CRM and ERP and stops the sales-to-ops leak while keeping the back office running.
           </p>
           <Link className="btn btn-primary btn-arrow" to="/contact">
             Show me how Dream can help
@@ -231,7 +229,7 @@ export default function PestPacAlternative() {
 
       <section className="pestpac-disconnect">
         <div className="container">
-          <h2>The hidden cost of running pest control on a general field-service platform</h2>
+          <h2>The hidden cost of the disconnect between sales and ops</h2>
         <p> PestPac works. Operators who've run it twenty years will tell you so. Then a deal closes Thursday afternoon and dispatch can't see it until somebody re-keys the address on Monday. The Sales Center doesn't share records with the back office it's sold next to. The first available slot slips by a week and every deal has to be entered twice. Proposals go out, but nobody follows up.
 </p> <p>
 And before any of that, loose routes and the windshield time they cost run about $75K a year per 100 techs. Fewer stops per tech, more drive time, same payroll. Costly. And on top of all you pay more and wait longer. Something breaks, you can't call anyone. You open a ticket. </p>   </div>
@@ -266,10 +264,7 @@ And before any of that, loose routes and the windshield time they cost run about
         <div className="container">
           <h2>PestPac strengths</h2>
           <p>
-            PestPac supports established pest control service operations. If it is working for
-            your service team, you do not have to turn a sales improvement into an all-at-once
-            system change. Dream Sales CRM can run alongside your current ERP, with the integration
-            and handoff planned for your setup.
+            Give credit where it's due. PestPac is a giant, running 5,000-tech shops with their own IT desk and dispatch team, 500-plus integrations, and years of trade-show attendance. But if you're the operator watching deals slip at the sales-to-ops seam, keep reading. None of that footprint closes the leak you're living with.
           </p>
         </div>
       </section>

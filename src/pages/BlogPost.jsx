@@ -1,12 +1,43 @@
 import { Link, Navigate } from "react-router-dom";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ImageSlot from "../components/ImageSlot.jsx";
 import PageMetadata from "../components/PageMetadata.jsx";
-import blogContent from "../data/blogContent.json";
+import pestControlCrmDiagram from "../assets/images/pestcontrolblogimg1.jpg";
+import pestControlTaxDiagram from "../assets/images/pestcontrolblogimg2.jpg";
+import pestControlDecisionDiagram from "../assets/images/pestcontrolblogimg3.jpg";
+import pestworldImageOne from "../assets/images/pestworld11.jpg";
+import pestworldImageTwo from "../assets/images/pestworld22.jpg";
+import pestworldImageThree from "../assets/images/pestworld33.jpg";
+import bestPestControlSoftwareImage from "../assets/images/best-pest-control-software1.jpg";
+import pestControlInvoicingImage from "../assets/images/pest-control-invoicing-software1.jpg";
+import pestControlBusinessSoftwareImage from "../assets/images/pest-control-business-software1.jpg";
 import { blogPosts } from "../data/blogPosts.js";
+import {
+  createPestControlCrmSchema,
+  extractPestControlCrmFaqs,
+} from "../data/pestControlCrmSchema.js";
+import { createPestWorldSchema } from "../data/pestWorldSchema.js";
+
+const blogContentLoaders = import.meta.glob("../data/blog-content/*.html", {
+  query: "?raw",
+  import: "default",
+});
 
 const imageUrl =
   "https://dreamservicesoftware.com/wp-content/uploads/2026/06/Custom-Size-%E2%80%93-3-1568x627-1.jpg";
+
+const localArticleImages = {
+  "https://dreamservicesoftware.com/wp-content/uploads/2026/08/best-pest-control-software-1.png":
+    bestPestControlSoftwareImage,
+  "/images/pest-control-business-software1.jpg": pestControlBusinessSoftwareImage,
+  "/images/pest-control-invoicing-software1.jpg": pestControlInvoicingImage,
+  "/images/pestcontrolblogimg1.jpg": pestControlCrmDiagram,
+  "/images/pestcontrolblogimg2.jpg": pestControlTaxDiagram,
+  "/images/pestcontrolblogimg3.jpg": pestControlDecisionDiagram,
+  "/images/pestworld11.jpg": pestworldImageOne,
+  "/images/pestworld22.jpg": pestworldImageTwo,
+  "/images/pestworld33.jpg": pestworldImageThree,
+};
 
 const allowedTags = new Set([
   "A",
@@ -48,6 +79,10 @@ const removeTags = new Set(["SCRIPT", "STYLE", "SVG", "IFRAME", "OBJECT", "EMBED
 
 function safeUrl(value, isImage = false) {
   if (value.startsWith("#") && !isImage) {
+    return value;
+  }
+
+  if (!isImage && value.startsWith("/") && !value.startsWith("//")) {
     return value;
   }
 
@@ -111,7 +146,7 @@ function sanitizeArticle(markup) {
 
       if (element.tagName === "IMG") {
         if (name === "src") {
-          const src = safeUrl(value, true);
+          const src = localArticleImages[value] || safeUrl(value, true);
           if (src) {
             element.setAttribute("src", src);
             continue;
@@ -176,18 +211,94 @@ function sanitizeArticle(markup) {
 
 export default function BlogPost({ slug }) {
   const post = blogPosts.find((item) => item.slug === slug);
-  const content = post ? blogContent[post.slug] : null;
+  const [loadedArticle, setLoadedArticle] = useState({
+    slug: null,
+    content: null,
+    error: null,
+  });
+
+  useEffect(() => {
+    let active = true;
+    const loadContent = blogContentLoaders[`../data/blog-content/${slug}.html`];
+
+    if (!loadContent) {
+      setLoadedArticle({
+        slug,
+        content: null,
+        error: new Error(`Full article content is missing for "${slug}".`),
+      });
+
+      return () => {
+        active = false;
+      };
+    }
+
+    loadContent().then(
+      (content) => {
+        if (active) {
+          setLoadedArticle({ slug, content, error: null });
+        }
+      },
+      (error) => {
+        if (active) {
+          setLoadedArticle({ slug, content: null, error });
+        }
+      }
+    );
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const content = loadedArticle.slug === slug ? loadedArticle.content : null;
+  const contentError = loadedArticle.slug === slug ? loadedArticle.error : null;
   const article = useMemo(
     () => (content ? sanitizeArticle(content) : { html: "", headings: [] }),
     [content]
   );
+  const structuredData = useMemo(() => {
+    if (!post || !content) {
+      return null;
+    }
+
+    if (post.slug === "pestworld-2026-recap") {
+      return createPestWorldSchema({
+        canonical: `https://dreamservicesoftware.com/${post.slug}/`,
+        title: post.title,
+        description: post.description,
+        publishedTime: post.publishedTime,
+        modifiedTime: post.modifiedTime,
+      });
+    }
+
+    if (post.slug !== "pest-control-crm") {
+      return null;
+    }
+
+    return createPestControlCrmSchema({
+      canonical: `https://dreamservicesoftware.com/${post.slug}/`,
+      title: post.title,
+      publishedTime: post.publishedTime,
+      modifiedTime: post.modifiedTime,
+      faqs: extractPestControlCrmFaqs(content),
+    });
+  }, [content, post]);
 
   if (!post) {
     return <Navigate to="/blogs/" replace />;
   }
 
-  if (!content) {
-    throw new Error(`Full article content is missing for "${post.slug}".`);
+  if (contentError) {
+    throw contentError;
+  }
+
+  if (content === null) {
+    return (
+      <div className="container" role="status">
+        Loading article…
+      </div>
+    );
   }
 
   return (
@@ -205,6 +316,7 @@ export default function BlogPost({ slug }) {
         author={post.author}
         twitterReadingTime={post.readingTime}
         siteVerification="Ta9fZeMt2vMblz0CtqZYRkUg8tNBKtmFi98vNNyN2f0"
+        structuredData={structuredData}
       />
 
       <header className="blog-post__hero">
@@ -216,7 +328,7 @@ export default function BlogPost({ slug }) {
           <h1>{post.title}</h1>
           <p className="blog-post__dek">{post.description}</p>
           <div className="blog-post__byline">
-            <span>By Dream</span>
+            <span>By {post.author === "dream" ? "Dream" : post.author}</span>
             <span aria-hidden="true">·</span>
             <time dateTime={post.publishedTime}>
               {new Date(post.publishedTime).toLocaleDateString("en-US", {
@@ -233,7 +345,7 @@ export default function BlogPost({ slug }) {
       </header>
 
       <div className="blog-post__image container">
-        <ImageSlot name={post.imageName} alt={post.imageAlt} />
+        <ImageSlot name="blog-hero" alt={post.imageAlt} />
       </div>
 
       <div className="blog-post__layout container">

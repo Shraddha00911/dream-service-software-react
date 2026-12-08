@@ -16,6 +16,8 @@ export default function PageMetadata({
   author,
   twitterReadingTime,
   siteVerification,
+  structuredData,
+  structuredDataId = "blog-jsonld",
 }) {
   useEffect(() => {
     const previousTitle = document.title;
@@ -55,6 +57,9 @@ export default function PageMetadata({
         : []),
       ...(author ? [{ attribute: "name", key: "author", content: author }] : []),
       { attribute: "name", key: "twitter:card", content: "summary_large_image" },
+      { attribute: "name", key: "twitter:title", content: title },
+      { attribute: "name", key: "twitter:description", content: description ?? null },
+      { attribute: "name", key: "twitter:image", content: openGraphImage ?? null },
       {
         attribute: "name",
         key: "twitter:label1",
@@ -127,6 +132,32 @@ export default function PageMetadata({
       document.head.appendChild(canonicalLink);
     }
 
+    let structuredDataScript = null;
+    let previousStructuredData = null;
+    let previousStructuredDataId = null;
+    let removeStructuredDataOnCleanup = false;
+
+    if (structuredData) {
+      const existingManagedSchema = document.head.querySelector(
+        `script#${structuredDataId}[type="application/ld+json"]`
+      );
+      const existingSchema =
+        existingManagedSchema ||
+        document.head.querySelector('script[type="application/ld+json"]');
+
+      structuredDataScript = existingSchema || document.createElement("script");
+      previousStructuredData = existingSchema?.textContent ?? null;
+      previousStructuredDataId = existingSchema?.getAttribute("id") ?? null;
+      removeStructuredDataOnCleanup = !existingSchema || Boolean(existingManagedSchema);
+      structuredDataScript.type = "application/ld+json";
+      structuredDataScript.id = structuredDataId;
+      structuredDataScript.textContent = JSON.stringify(structuredData);
+
+      if (!existingSchema) {
+        document.head.appendChild(structuredDataScript);
+      }
+    }
+
     return () => {
       document.title = previousTitle;
       restoreTags.reverse().forEach((restore) => restore());
@@ -139,6 +170,19 @@ export default function PageMetadata({
         }
       } else {
         canonicalLink.remove();
+      }
+
+      if (structuredDataScript) {
+        if (removeStructuredDataOnCleanup) {
+          structuredDataScript.remove();
+        } else {
+          structuredDataScript.textContent = previousStructuredData;
+          if (previousStructuredDataId === null) {
+            structuredDataScript.removeAttribute("id");
+          } else {
+            structuredDataScript.setAttribute("id", previousStructuredDataId);
+          }
+        }
       }
     };
   }, [
@@ -157,6 +201,8 @@ export default function PageMetadata({
     author,
     twitterReadingTime,
     siteVerification,
+    structuredData,
+    structuredDataId,
   ]);
 
   return null;

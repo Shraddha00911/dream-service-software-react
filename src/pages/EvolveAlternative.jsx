@@ -319,11 +319,10 @@ export default function EvolveAlternative() {
 
       <section className="pestpac-final-cta">
         <div className="container">
-          <p className="pestpac-eyebrow">Bring your own data</p>
+          <p className="pestpac-eyebrow">Ready to dream big?</p>
           <h2>See how Dream compares on your own data before you decide anything.</h2>
           <p>
-            Bring your lead and pipeline workflow. We&apos;ll review where sales and service
-            connect today and map a practical next step for your operation.
+            Bring your tech count and pipeline volume. In 30 minutes we'll look at Dream against your Evolve setup, run the economics against your real numbers, and tell you plainly if the math doesn't work.
           </p>
           <Link className="btn btn-primary btn-arrow" to="/contact">
             Show me how Dream can help
