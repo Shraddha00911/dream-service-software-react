@@ -11,6 +11,15 @@ import pestworldImageThree from "../assets/images/pestworld33.jpg";
 import bestPestControlSoftwareImage from "../assets/images/best-pest-control-software1.jpg";
 import pestControlInvoicingImage from "../assets/images/pest-control-invoicing-software1.jpg";
 import pestControlBusinessSoftwareImage from "../assets/images/pest-control-business-software1.jpg";
+import pestControlManagementSoftwareImage from "../assets/images/pest-control-management-software1.jpg";
+import pestControlErpImageOne from "../assets/images/pest-control-erp1.jpg";
+import pestControlErpImageTwo from "../assets/images/pest-control-erp2.jpg";
+import pestControlRoutingImageOne from "../assets/images/pest-control-routing-software1.jpg";
+import pestControlRoutingImageTwo from "../assets/images/pest-control-routing-software2.jpg";
+import pestControlSchedulingImageOne from "../assets/images/pest-control-scheduling-software1.jpg";
+import pestControlSchedulingImageTwo from "../assets/images/pest-control-scheduling-software2.jpg";
+import pestControlBillingImageOne from "../assets/images/pest-control-billing-software1.jpg";
+import pestControlBillingImageTwo from "../assets/images/pest-control-billing-software2.jpg";
 import { blogPosts } from "../data/blogPosts.js";
 import {
   createPestControlCrmSchema,
@@ -31,6 +40,15 @@ const localArticleImages = {
     bestPestControlSoftwareImage,
   "/images/pest-control-business-software1.jpg": pestControlBusinessSoftwareImage,
   "/images/pest-control-invoicing-software1.jpg": pestControlInvoicingImage,
+  "/images/pest-control-management-software1.jpg": pestControlManagementSoftwareImage,
+  "/images/pest-control-erp1.jpg": pestControlErpImageOne,
+  "/images/pest-control-erp2.jpg": pestControlErpImageTwo,
+  "/images/pest-control-routing-software1.jpg": pestControlRoutingImageOne,
+  "/images/pest-control-routing-software2.jpg": pestControlRoutingImageTwo,
+  "/images/pest-control-scheduling-software1.jpg": pestControlSchedulingImageOne,
+  "/images/pest-control-scheduling-software2.jpg": pestControlSchedulingImageTwo,
+  "/images/pest-control-billing-software1.jpg": pestControlBillingImageOne,
+  "/images/pest-control-billing-software2.jpg": pestControlBillingImageTwo,
   "/images/pestcontrolblogimg1.jpg": pestControlCrmDiagram,
   "/images/pestcontrolblogimg2.jpg": pestControlTaxDiagram,
   "/images/pestcontrolblogimg3.jpg": pestControlDecisionDiagram,
@@ -325,7 +343,7 @@ export default function BlogPost({ slug }) {
             <span aria-hidden="true">←</span> All articles
           </Link>
           <p className="blogs-eyebrow">{post.categories.join(" · ")}</p>
-          <h1>{post.title}</h1>
+          <h1>{post.cardTitle}</h1>
           <p className="blog-post__dek">{post.description}</p>
           <div className="blog-post__byline">
             <span>By {post.author === "dream" ? "Dream" : post.author}</span>

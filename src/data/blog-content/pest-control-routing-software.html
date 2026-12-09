@@ -18,41 +18,17 @@
 <li><strong>Season.</strong> More on this below; the short version is that summer and winter call for different territory maps.</li>
 </ul>
 <p>Mid-market operators carry constraints the SMB advice skips entirely. Branch boundaries have to hold, because a stop routed to the wrong branch bills and reports wrong. State licensing lines are hard walls: a technician certified in one state cannot take a termite job across the border, no matter how close it is. Equipment matters the same way, since a truck without the termite rig cannot take the job regardless of drive time. Routing software matters here because it makes the lines enforceable: geo-fencing to define the perimeters, and a map view that makes territory bleed visible before it becomes habit.</p>
-<div class="seperate-system1" style="max-width: 900px;">
-<div class="heading">A territory is a boundary, an anchor day, and a density target</div>
-<p>Draw the lines well and density happens by design.</p>
-<p>  <img decoding="async" src="https://dreamservicesoftware.com/wp-content/uploads/2026/07/dreamblogimg.png" /></p>
-<p>The optimizer sequences stops inside these lines; it cannot fix lines drawn badly. Map is illustrative.</p><figcaption>Three technician territories with anchor days and a licensing boundary</figcaption></div>
+<figure>
+<img src="/images/pest-control-routing-software1.jpg" alt="Pest control service territories with anchor days and density targets" />
+</figure>
 <h2 style="padding-bottom: .25em;border-bottom: 2px solid #ECF6F2;margin: 1.95em 0 .5em;font-size: 1.5em;">How does a pest control route actually get built?</h2>
 <p>Construction runs in three layers, in exactly this order.</p>
 <p><strong>Layer one: pinned anchors.</strong> Recurring contract stops due in the current window land first. A bimonthly account due this week goes on its anchor day, in its territory, with its usual technician where the contract expects one. Good software generates these stops from the agreement itself, so a change to the contract changes the calendar. Weaker tools use a repeating template that drifts from the contract until someone audits it by hand.</p>
 <p><strong>Layer two: dynamic fill.</strong> One-time work slots into the room the anchors leave: new-sale initial services, callbacks, inspections, follow-up treatments. Fill should gravitate to the nearest gap, so a callback in truck three&#39;s territory lands on truck three&#39;s lightest anchor day instead of wherever the calendar happened to have white space.</p>
 <p><strong>Layer three: re-sequencing.</strong> With the day&#39;s stops set, the optimizer orders them: drive time, customer time windows, skill and license match, vehicle capacity. The output is a drivable sequence pushed to the technician&#39;s mobile app, with ETA notifications going to customers off the same plan.</p>
-<div class="seperate-system1" style="max-width: 900px;">
-<div class="heading" style="font-size: 21px;">A route is built in three layers, in this order</div>
-<p>Anchors land first, fill takes the gaps, then the optimizer sequences the day.</p>
-<div class="control-routing">
-<div class="workflow-cards">
-<div class="workflow-card">
-<div class="card-header dark"> 1 • Pinned anchors </div>
-<div class="card-body"><img decoding="async" src="https://dreamservicesoftware.com/wp-content/uploads/2026/07/img1.jpg" /></div>
-<div class="card-footer"> Recurring stops, on cadence </div>
-</p></div>
-<div class="workflow-card">
-<div class="card-header green"> 2 • Dynamic fill </div>
-<div class="card-body"><img decoding="async" src="https://dreamservicesoftware.com/wp-content/uploads/2026/07/img2.jpg" /></div>
-<div class="card-footer"> One-time work takes the gaps </div>
-</p></div>
-<div class="workflow-card">
-<div class="card-header dark"> 3 • Re-sequence </div>
-<div class="card-body"><img decoding="async" src="https://dreamservicesoftware.com/wp-content/uploads/2026/07/img3.jpg" /></div>
-<div class="card-footer"> Drive time, windows, skills </div>
-</p></div>
-</p></div>
-</p></div>
-<p style="font-size: 15px;
-    text-align: center;
-    margin-top: 55px;">Green stops are contract anchors; outlined stops are fill. The sequence is what the technician drives. Stops are illustrative.</p><figcaption>Route construction in three layers: anchors, fill, sequence</figcaption></div>
+<figure>
+<img src="/images/pest-control-routing-software2.jpg" alt="Route construction from recurring anchors through dynamic fill to an optimized sequence" />
+</figure>
 <p>Failure shows up at the extremes. Tools that treat every stop as fill turn recurring service into a template-maintenance chore, and cadence errors follow. Tools that lock everything leave no room for fill, and the new-sale initial you promised for Thursday ends up forty minutes off-route.</p>
 <h2 style="padding-bottom: .25em;border-bottom: 2px solid #ECF6F2;margin: 1.95em 0 .5em;font-size: 1.5em;">Why route optimization for pest control differs from delivery routing</h2>
 <p>A parcel optimizer gets 150 new stops each morning and full freedom to order them. Pest routing hands the solver a day that is mostly spoken for, and each visit date constrains the ones after it. Service the quarterly in the second week of June and the next visit is due mid-September, which becomes a constraint on a route nobody has built yet. Route optimization for pest control is a constrained re-solve, and the constraints come from the business: cadences, territories, licenses, time windows, equipment.</p>

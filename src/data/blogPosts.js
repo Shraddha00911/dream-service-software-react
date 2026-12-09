@@ -1,7 +1,7 @@
 const sharedImage =
   "https://dreamservicesoftware.com/wp-content/uploads/2026/06/Custom-Size-%E2%80%93-3-1568x627-1.jpg";
 
-export const BLOGS_PER_PAGE = 6;
+export const BLOGS_PER_PAGE = 9;
 
 function createArchivePost([
   slug,
