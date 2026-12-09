@@ -1,0 +1,58 @@
+// Entry point. Import order: base → layout → components → pages
+@use "base/reset";
+@use "base/typography";
+
+@use "layout/container";
+@use "layout/header";
+@use "layout/footer";
+
+@use "components/buttons";
+@use "components/cards";
+@use "components/forms";
+@use "components/image-slot";
+
+@use "pages/home";
+@use "pages/inner";
+@use "pages/sales-crm";
+@use "pages/erp";
+@use "pages/pulse";
+@use "pages/software-features";
+@use "pages/customer-portal";
+@use "pages/dream-leads";
+@use "pages/leadnow";
+@use "pages/commercial-sales";
+@use "pages/door-to-door";
+@use "pages/termite-inspection";
+@use "pages/route-planning";
+@use "pages/blogs";
+@use "pages/about";
+@use "pages/contact";
+@use "pages/testimonials";
+@use "pages/legal";
+@use "pages/terms-of-service";
+@use "pages/faq";
+@use "pages/graphing";
+@use "pages/peachtree-story";
+@use "pages/pestpac-alternative";
+@use "pages/not-found";
+@use "pages/pest-control-software-landing";
+@use "pages/pestworld-event";
+@use "pages/leadnow-help";
+@use "pages/leadnow-switch";
+@use "pages/leadnow-use-cases";
+@use "pages/leadnow-learn-more";
+
+table,
+table * {
+  font-size: 0.7rem !important;
+}
+
+@media (max-width: 767px) {
+  h1,
+  .h1 {
+    font-size: 2rem !important;
+  }
+  h2, .h2 {
+    font-size: 1.5rem !important;
+  }
+}

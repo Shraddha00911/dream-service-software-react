@@ -1,0 +1,253 @@
+@use "../abstracts/variables" as v;
+
+.pestworld-event {
+  color: #28303d;
+  font-size: 0.94rem;
+  line-height: 1.6;
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin-top: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #28303d;
+  }
+}
+
+.pestworld-event__container {
+  width: min(100% - 48px, 1000px);
+  margin: 0 auto;
+}
+
+.pestworld-event__hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(42px, 6vw, 72px) 0;
+  background-color: #26303d;
+  background-image:
+    linear-gradient(90deg, rgba(24, 32, 43, 0.94), rgba(24, 32, 43, 0.82)),
+    var(--pestworld-event-background);
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+
+  h1 {
+    max-width: 550px;
+    margin-bottom: 0.75rem;
+    color: #fff;
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    line-height: 1.08;
+  }
+}
+
+.pestworld-event__hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.pestworld-event__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 5px;
+  background: #fff;
+  color: #28303d;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+
+  strong {
+    color: #eb632d;
+    font-size: 0.86rem;
+  }
+}
+
+.pestworld-event__eyebrow {
+  margin-bottom: 0.55rem;
+  color: #70d1a5;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pestworld-event__intro {
+  max-width: 570px;
+  margin-bottom: 1.1rem;
+  color: #d7dce3;
+  font-size: 0.9rem;
+}
+
+.pestworld-event__button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem;
+  border-radius: 5px;
+  background: #178357;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: #116c46;
+    color: #fff;
+  }
+
+  span {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 1rem;
+    line-height: 1;
+  }
+}
+
+.pestworld-event__photo-card {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13px;
+  background: #344255;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  figcaption {
+    margin-top: 0.55rem;
+    color: #d7dce3;
+    font-size: 0.65rem;
+  }
+}
+
+.pestworld-event__showcase {
+  padding: clamp(38px, 5vw, 62px) 0;
+  background: #fff;
+
+  h2 {
+    margin-bottom: 0.3rem;
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
+    line-height: 1.2;
+  }
+}
+
+.pestworld-event__showcase-intro,
+.pestworld-event__showcase-note {
+  margin-bottom: 0.35rem;
+  color: #536071;
+  font-size: 0.84rem;
+}
+
+.pestworld-event__showcase-intro strong {
+  color: #28303d;
+}
+
+.pestworld-event__showcase-note {
+  margin-bottom: 1.1rem;
+}
+
+.pestworld-event__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 810px;
+}
+
+.pestworld-event__card {
+  min-height: 132px;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e8edf2;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(40, 48, 61, 0.035);
+
+  h3 {
+    margin-bottom: 0.45rem;
+    font-size: 0.98rem;
+    line-height: 1.28;
+  }
+
+  > p:last-child {
+    margin-bottom: 0;
+    color: #596575;
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+}
+
+.pestworld-event__card-category {
+  margin-bottom: 0.35rem;
+  color: #318760;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pestworld-event__demo {
+  padding: clamp(36px, 5vw, 54px) 0;
+  background: #28303d;
+  color: #fff;
+
+  .pestworld-event__container {
+    max-width: 720px;
+  }
+
+  h2 {
+    margin-bottom: 0.35rem;
+    color: #fff;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  p {
+    margin-bottom: 1rem;
+    color: #d1d5dc;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .pestworld-event__container {
+    width: min(100% - 36px, 1000px);
+  }
+
+  .pestworld-event__hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pestworld-event__photo-card {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pestworld-event__highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .pestworld-event__card {
+    min-height: auto;
+  }
+}
